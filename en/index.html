@@ -784,6 +784,43 @@ dialog[open]{animation:dlgIn .28s var(--ease)}dialog[open]::backdrop{animation:f
 }
 @media(prefers-reduced-motion:reduce){details::details-content{transition:none}dialog[open],dialog[open]::backdrop,.ls-p.on .ls-ic{animation:none}.it:hover,.lk:hover{transform:none}}
 @media(max-width:600px){.notice .wrap{display:grid;grid-template-columns:1fr auto;grid-template-areas:"lb ctl" "msg msg";align-items:center;row-gap:0;padding-block:6px 10px}.notice .lb{grid-area:lb;justify-self:start}.notice .ctl{grid-area:ctl}.notice .ctl button{min-height:40px}.notice .msg{grid-area:msg;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.45;font-size:15px}}
+
+/* ===== 目錄可以捲動、打開時先收起底部按鈕 ===== */
+.pop{max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow-y:auto;overscroll-behavior:contain}
+body:has(.pop:not([hidden])) .callbar{display:none}
+.toc-tree{gap:0}
+.toc-tree>li+li{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+.toc-tree .toc-h{font-size:18px}
+.toc-tree ul{list-style:none;margin:0 0 4px 16px;padding:0 0 0 10px;border-left:2px solid var(--line);display:grid;gap:2px}
+.toc-tree ul a{font-weight:400;min-height:44px}
+/* ===== 手機版: 樹狀分類 ===== */
+.tree-home,.tree-bar,.tree-chips,.tree-end{display:none}
+@media(max-width:760px){
+ body.tree:not([data-mode]) .thide{display:none!important}
+ body.tree:not([data-mode]) .tree-home:not(.thide),body.tree:not([data-mode]) .tree-bar:not(.thide),body.tree:not([data-mode]) .tree-chips:not(.thide),body.tree:not([data-mode]) .tree-end:not(.thide){display:block}
+}
+.tree-home{padding:28px 0 36px}
+.tree-home h2{margin-bottom:6px}
+.tree-home .th-p{color:var(--mute);font-size:var(--sm);margin-bottom:16px}
+.tree-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tree-card{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;gap:10px 14px;align-items:center;padding:16px 14px 16px 16px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.04);transition:transform .15s}
+.tree-card:active{transform:scale(.98)}
+.tree-card .n{width:44px;height:44px;border-radius:50%;background:var(--pill);display:grid;place-items:center;font-weight:700;font-size:19px}
+.tree-card b{font-size:20px;line-height:1.35}
+.tree-card .go{font-size:28px;line-height:1;color:var(--brown)}
+.tree-card .kids{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.tree-card .kids i{font-style:normal;font-size:14px;line-height:1.4;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.tree-bar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.tree-bar .wrap{display:flex;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}
+.tb-back{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-weight:700;font-size:16px;text-decoration:none}
+.tb-t{font-family:"Source Serif 4",Georgia,"Times New Roman","Noto Serif TC","Noto Serif CJK TC",serif;font-size:19px;line-height:1.3}
+.tree-chips{padding-top:14px}
+.tree-chips .wrap{display:flex;flex-wrap:wrap;gap:8px}
+.tree-chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:16px;text-decoration:none}
+.tree-chips a.on{border-color:var(--ink);background:var(--soft)}
+.tree-end{padding:28px 0 36px;border-top:1px solid var(--line)}
+.tree-end .wrap{display:grid;gap:10px}
+.tree-end .btn{justify-content:center;text-align:center}
 @media(max-width:560px){.brand .bn{display:none}.ls-btns{grid-template-columns:1fr 1fr}}
 /* EN layout: more air, shorter lines */
 :root{--h1:clamp(36px,5.6vw,60px);--h2:clamp(25px,2.7vw,31px);--h3:19px}
@@ -827,8 +864,12 @@ h1,h2,h3{letter-spacing:-.01em;line-height:1.2}
   <p class="note" style="margin:0">Settings are saved on this device</p>
 </div>
 <nav class="card pop" id="tocPop" hidden aria-label="Site contents">
-  <ul class="toc-list">
-    <li><a href="#check">Am I eligible?</a></li><li><a href="#warn">Apply first, buy later</a></li><li><a href="#flow">4 steps to apply</a></li><li><a href="#online">Apply without leaving home</a></li><li><a href="#calc">How much is covered?</a></li><li><a href="#all">All assistive devices</a></li><li><a href="#v3">Smart assistive technology (LTC 3.0)</a></li><li><a href="#home">Home accessibility modification</a></li><li><a href="#county">Find assistive technology centers & suppliers</a></li><li><a href="#dict">Official terms explained</a></li><li><a href="#history">Knowledge base: LTC 1.0 to 3.0</a></li><li><a href="#foreign">For foreign residents</a></li><li><a href="#news">News</a></li><li><a href="#links">Official links</a></li><li><a href="#contact">Feedback</a></li>
+  <ul class="toc-list toc-tree">
+    <li><a class="toc-h" href="#g-can">Am I eligible?</a><ul><li><a href="#about">About this site</a></li><li><a href="#check">Eligibility check</a></li><li><a href="#foreign">For foreign residents</a></li></ul></li>
+    <li><a class="toc-h" href="#g-how">How to apply</a><ul><li><a href="#warn">Apply first, buy later</a></li><li><a href="#flow">4 steps to apply</a></li><li><a href="#online">Apply without leaving home</a></li><li><a href="#county">Find assistive technology centers & suppliers</a></li></ul></li>
+    <li><a class="toc-h" href="#g-money">How much is covered?</a><ul><li><a href="#calc">Subsidy calculator</a></li><li><a href="#all">All assistive devices</a></li><li><a href="#v3">Smart assistive technology (LTC 3.0)</a></li><li><a href="#home">Home accessibility modification</a></li></ul></li>
+    <li><a class="toc-h" href="#g-learn">Explain it to me</a><ul><li><a href="#dict">Official terms explained</a></li><li><a href="#history">Knowledge base: LTC 1.0 to 3.0</a></li></ul></li>
+    <li><a class="toc-h" href="#g-more">News and official links</a><ul><li><a href="#news">News</a></li><li><a href="#links">Official links</a></li><li><a href="#contact">Feedback</a></li></ul></li>
   </ul>
 </nav>
 </header>
@@ -860,6 +901,13 @@ h1,h2,h3{letter-spacing:-.01em;line-height:1.2}
   </div>
 </div></div>
 <div class="sharebar" id="shareBar" hidden role="status"><div class="wrap"><b>This calculation was shared with you by a family member </b><span>Stored only in the link — we keep no data</span></div></div>
+<nav class="tree-home thide" id="tree" aria-labelledby="treeT"><div class="wrap">
+  <h2 id="treeT">What would you like to know?</h2>
+  <p class="th-p">Tap a topic to see only that part</p>
+  <ul class="tree-list" id="treeList"></ul>
+</div></nav>
+<div class="tree-bar thide" id="treeBar"><div class="wrap"><a class="tb-back" href="#tree">‹ All topics</a><b class="tb-t" id="treeT2"></b></div></div>
+<nav class="tree-chips thide" id="treeChips" aria-label="In this topic"><div class="wrap" id="treeChipsIn"></div></nav>
 <section class="sec" id="about"><div class="wrap about">
   <div class="ph" data-img="portrait" role="img" aria-label="Young hands gently resting on an older person’s hands"></div>
   <div>
@@ -1477,6 +1525,7 @@ h1,h2,h3{letter-spacing:-.01em;line-height:1.2}
     </div>
   </div>
 </div></section>
+<nav class="tree-end thide" id="treeEnd" aria-label="Topic navigation"><div class="wrap"><a class="btn" id="treeNext" href="#g-how">Next topic </a><a class="btn ghost" href="#tree">Back to all topics</a></div></nav>
 </div>
 
 <div class="modeend" id="modeEnd" hidden><div class="wrap"><p>Other sections are hidden</p><button type="button" class="btn" data-modeall>Show all sections</button></div></div>
@@ -2106,7 +2155,7 @@ let ticking=false;
 const onScroll=()=>{
   const st=scrollY,max=document.documentElement.scrollHeight-innerHeight;
   $('#progBar').style.width=(max>0?Math.min(100,st/max*100):0)+'%';
-  const vis=secEls.map((el,i)=>[el,i]).filter(([el])=>el&&!el.classList.contains('mhide'));
+  const vis=secEls.map((el,i)=>[el,i]).filter(([el])=>el&&!el.classList.contains('mhide')&&el.getClientRects().length);
   let cur=-1,k=-1;vis.forEach(([el,i],j)=>{if(el.getBoundingClientRect().top<innerHeight*.35){cur=i;k=j}});
   $('#bnNow').textContent=cur>=0?`${k+1}/${vis.length} · ${SECS[cur][1]}`:'';
   $$('#tocPop a').forEach(a=>a.classList.toggle('on',cur>=0&&a.getAttribute('href')==='#'+SECS[cur][0]));
@@ -2461,6 +2510,59 @@ $$('input[name=fx]').forEach(r=>r.addEventListener('change',()=>{const v=documen
 /* 長條裡的文字放不下時, 先改成只顯示金額, 再放不下就隱藏（下方圖例有完整數字） */
 function fitBars(){$$('.pb-bar span[data-l]').forEach(s=>{s.textContent=s.dataset.l;if(s.scrollWidth>s.clientWidth+1){s.textContent=s.dataset.s;if(s.scrollWidth>s.clientWidth+1)s.textContent=''}})}
 addEventListener('resize',()=>{clearTimeout(window.__fb);window.__fb=setTimeout(fitBars,150)});
+/* ===== 手機版: 樹狀分類 ===== */
+(()=>{
+const TREE=[['can','Am I eligible?',[['about','About this site'],['check','Eligibility check'],['foreign','For foreign residents']]],
+ ['how','How to apply',[['warn','Apply first, buy later'],['flow','4 steps to apply'],['online','Apply without leaving home'],['county','Find assistive technology centers & suppliers']]],
+ ['money','How much is covered?',[['calc','Subsidy calculator'],['all','All assistive devices'],['v3','Smart assistive technology (LTC 3.0)'],['home','Home accessibility modification']]],
+ ['learn','Explain it to me',[['dict','Official terms explained'],['history','Knowledge base: LTC 1.0 to 3.0']]],
+ ['more','News and official links',[['news','News'],['links','Official links']]]];
+const G={},S2G={},B=document.body,D=document.documentElement,hd=document.querySelector('header'),mq=matchMedia('(max-width:760px)');
+TREE.forEach((t,i)=>{G[t[0]]=i;t[2].forEach(([id])=>{const e=document.getElementById(id),s=e&&e.closest('#main > section.sec[id]');if(s)S2G[s.id]=t[0]})});
+$('#treeList').innerHTML=TREE.map(([k,t,kids],i)=>`<li><a class="tree-card" href="#g-${k}"><span class="n">${i+1}</span><b>${esc(t)}</b><span class="go" aria-hidden="true">›</span><span class="kids">${kids.map(x=>`<i>${esc(x[1])}</i>`).join('')}</span></a></li>`).join('');
+let cur=null;
+const mode=()=>B.hasAttribute('data-mode');
+const pad=()=>{const b=$('#treeBar');if(mq.matches&&cur&&!mode()){b.style.top=hd.offsetHeight+'px';D.style.scrollPaddingTop=(hd.offsetHeight+b.offsetHeight+8)+'px'}else D.style.scrollPaddingTop=''};
+function apply(g){
+  cur=g;B.classList.add('tree');
+  $$('#main > section.sec[id]').forEach(s=>s.classList.toggle('thide',!g||S2G[s.id]!==g));
+  ['#top','#viewSw','#tree'].forEach(q=>{const e=$(q);if(e)e.classList.toggle('thide',!!g)});
+  ['#treeBar','#treeChips','#treeEnd'].forEach(q=>$(q).classList.toggle('thide',!g));
+  if(g){const i=G[g],t=TREE[i],n=TREE[i+1];$('#treeT2').textContent=t[1];
+    $('#treeChipsIn').innerHTML=t[2].map(([id,l])=>`<a href="#${id}">${esc(l)}</a>`).join('');
+    $('#treeNext').hidden=!n;if(n){$('#treeNext').href='#g-'+n[0];$('#treeNext').textContent=`Next topic: ${n[1]} →`}}
+  pad();onScroll();
+}
+function target(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(!h||h==='top'||h==='tree')return [null,h];
+  if(h.slice(0,2)==='g-'&&h.slice(2) in G)return [h.slice(2),null];
+  const el=document.getElementById(h);if(!el)return [cur,undefined];
+  const s=el.closest('#main > section.sec[id]');if(s&&S2G[s.id])return [S2G[s.id],h];
+  if(el.closest('#main'))return [null,h];
+  return [cur,undefined];
+}
+function go(scroll){
+  const prev=cur,[g,to]=target();apply(g);if(!scroll)return;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(mode()||to===undefined)return;
+    if(!mq.matches){if(g&&to===null){const f=document.getElementById(TREE[G[g]][2][0][0]);if(f)f.scrollIntoView({block:'start'})}return}
+    if(to==='tree'||(!to&&prev)){$('#tree').scrollIntoView({block:'start'});return}
+    if(!to){scrollTo({top:0});return}
+    const el=document.getElementById(to);if(el)el.scrollIntoView({block:'start'});
+  }));
+}
+addEventListener('hashchange',()=>go(true));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');
+  if(a.classList.contains('totop')&&mq.matches&&cur&&!mode()){e.preventDefault();scrollTo({top:0});return}
+  if(h.length>1&&h===location.hash)setTimeout(()=>go(true),0)});
+mq.addEventListener('change',()=>go(false));
+new MutationObserver(pad).observe(B,{attributes:true,attributeFilter:['data-mode']});
+addEventListener('scroll',()=>{if(!cur||!mq.matches)return;const lim=innerHeight*.4;let on=null;const as=$$('#treeChipsIn a');as.forEach(a=>{const el=document.getElementById(a.getAttribute('href').slice(1));if(el&&el.getClientRects().length&&el.getBoundingClientRect().top<lim)on=a});as.forEach(a=>a.classList.toggle('on',a===on))},{passive:true});
+if(!location.hash&&!$('#shareBar').hidden)history.replaceState(null,'','#calc');
+go(false);if(location.hash)setTimeout(()=>go(true),350);
+})();
+
 }
 </script>
 <script>/* EN: capitalize short labels (display text only) */
