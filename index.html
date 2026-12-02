@@ -794,8 +794,8 @@ body:has(.pop:not([hidden])) .callbar{display:none}
 /* ===== 手機版：樹狀分類 ===== */
 .tree-home,.tree-bar,.tree-chips,.tree-end{display:none}
 @media(max-width:760px){
- body.tree:not([data-mode]) .thide{display:none!important}
- body.tree:not([data-mode]) .tree-home:not(.thide),body.tree:not([data-mode]) .tree-bar:not(.thide),body.tree:not([data-mode]) .tree-chips:not(.thide),body.tree:not([data-mode]) .tree-end:not(.thide){display:block}
+ body.tree-on:not([data-mode]) .thide{display:none!important}
+ body.tree-on:not([data-mode]) .tree-home:not(.thide),body.tree-on:not([data-mode]) .tree-bar:not(.thide),body.tree-on:not([data-mode]) .tree-chips:not(.thide),body.tree-on:not([data-mode]) .tree-end:not(.thide){display:block}
 }
 .tree-home{padding:28px 0 36px}
 .tree-home h2{margin-bottom:6px}
@@ -2511,7 +2511,7 @@ let cur=null;
 const mode=()=>B.hasAttribute('data-mode');
 const pad=()=>{const b=$('#treeBar');if(mq.matches&&cur&&!mode()){b.style.top=hd.offsetHeight+'px';D.style.scrollPaddingTop=(hd.offsetHeight+b.offsetHeight+8)+'px'}else D.style.scrollPaddingTop=''};
 function apply(g){
-  cur=g;B.classList.add('tree');
+  cur=g;B.classList.add('tree-on');
   $$('#main > section.sec[id]').forEach(s=>s.classList.toggle('thide',!g||S2G[s.id]!==g));
   ['#top','#viewSw','#tree'].forEach(q=>{const e=$(q);if(e)e.classList.toggle('thide',!!g)});
   ['#treeBar','#treeChips','#treeEnd'].forEach(q=>$(q).classList.toggle('thide',!g));
