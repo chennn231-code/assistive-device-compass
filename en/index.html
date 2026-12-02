@@ -885,6 +885,32 @@ body:has(.pop:not([hidden])) .callbar{display:none}
  .alert .stamp{position:absolute;top:-16px;right:14px;width:84px;font-size:16px;border-width:2.5px;background:var(--red);box-shadow:0 6px 16px rgba(0,0,0,.18)}
  .alert h2{padding-right:82px}
 }
+/* ===== 美化第三輪: 專區小按鈕、全部輔具查詢 ===== */
+@media(max-width:600px){
+ .subnav{flex-wrap:wrap;overflow:visible;padding:0;margin-bottom:24px}
+ .subnav a{border:0;background:var(--soft);font-weight:500;font-size:15px;padding:0 16px}
+ .soft .subnav a{background:var(--card)}
+ .to-home{grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:10px 14px;border-width:1px;border-color:var(--line)}
+ .to-home small,.to-home .go{display:none}
+ .to-home::after{content:"›";font-size:26px;line-height:1;color:var(--brown)}
+ .to-home b{font-size:16px;line-height:1.45}
+ .finder{padding:16px;border-radius:20px;box-shadow:none}
+ .sbox input{font-size:17px;min-height:52px}
+ .sbox svg,.sbox button{top:26px}
+ .tiles,.tiles[class]{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+ .tile{min-height:70px;padding:8px 2px;gap:4px;font-size:14px;border-width:1px;border-radius:14px}
+ .tile svg{width:24px;height:24px}
+ .count{margin:18px 0 10px}
+ .items{gap:10px}
+ .it{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;padding:14px 16px;border-radius:18px}
+ .it .hd{grid-column:1/-1;margin-bottom:4px}
+ .it h3{grid-column:1;align-self:start;font-size:17px;margin:0}
+ .it .amt{grid-column:2;grid-row:2;align-self:start;text-align:right;font-size:22px;white-space:nowrap}
+ .it .amt small{font-size:12px;margin-top:2px}
+ .it .facts{grid-column:1/-1;margin:10px 0 0}
+ .it details{grid-column:1/-1;padding-top:2px}
+ .it summary{min-height:40px}
+}
 @media(max-width:560px){.brand .bn{display:none}.ls-btns{grid-template-columns:1fr 1fr}}
 /* EN layout: more air, shorter lines */
 :root{--h1:clamp(36px,5.6vw,60px);--h2:clamp(25px,2.7vw,31px);--h3:19px}
