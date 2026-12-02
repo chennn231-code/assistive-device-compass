@@ -911,6 +911,36 @@ body:has(.pop:not([hidden])) .callbar{display:none}
  .it details{grid-column:1/-1;padding-top:2px}
  .it summary{min-height:40px}
 }
+/* ===== 五大分類的顏色 ===== */
+:root{--g-can:light-dark(#2c6a8c,#8ec3e0);--g-how:light-dark(#367451,#9ed3ac);--g-money:light-dark(#94600f,#e9b768);--g-learn:light-dark(#66579e,#c2b5ef);--g-more:light-dark(#9a4662,#eba4ba)}
+[data-g=can]{--gc:var(--g-can)}[data-g=how]{--gc:var(--g-how)}[data-g=money]{--gc:var(--g-money)}[data-g=learn]{--gc:var(--g-learn)}[data-g=more]{--gc:var(--g-more)}
+.sec[data-g]{background:color-mix(in srgb,var(--gc) 7%,var(--bg))}
+.sec.soft[data-g]{background:color-mix(in srgb,var(--gc) 12%,var(--bg))}
+.sec[data-g] .sh .k{color:var(--gc)}
+.sec[data-g] .sh h2::after{content:"";display:block;width:44px;height:4px;margin-top:14px;border-radius:4px;background:var(--gc)}
+.sec[data-g] .subnav a{color:var(--gc)}
+body[data-g] .prog i{background:var(--gc)}
+body[data-g] .tree-bar{border-bottom:3px solid var(--gc);background:color-mix(in srgb,var(--gc) 8%,var(--bg))}
+body[data-g] .tb-back{color:var(--gc)}
+body[data-g] .tb-t{color:var(--gc)}
+body[data-g] .tree-chips{background:color-mix(in srgb,var(--gc) 8%,var(--bg))}
+body[data-g] .tree-chips a{background:var(--card);color:var(--gc);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--gc) 35%,transparent)}
+body[data-g] .tree-chips a.on{background:var(--gc);color:var(--bg);box-shadow:none}
+.br[data-g]::before{border-color:var(--gc);background:color-mix(in srgb,var(--gc) 22%,var(--bg))}
+.br[data-g] .br-h b{color:var(--gc)}
+.br[data-g] .br-h .go{background:color-mix(in srgb,var(--gc) 14%,var(--bg));color:var(--gc)}
+.br[data-g] .br-h:active .go{background:var(--gc);color:var(--bg)}
+.br[data-g] .lv{border-left-color:color-mix(in srgb,var(--gc) 45%,var(--line))}
+.br[data-g] .lv a::before{background:color-mix(in srgb,var(--gc) 45%,var(--line))}
+.tree-next[data-g]{border-left:5px solid var(--gc)}
+.tree-next[data-g] b,.tree-next[data-g] i{color:var(--gc)}
+.toc-tree>li[data-g] .toc-h{color:var(--gc)}
+.toc-tree>li[data-g] .toc-h::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gc);margin-right:10px;flex:none}
+.toc-tree>li[data-g] ul{border-left-color:color-mix(in srgb,var(--gc) 45%,var(--line))}
+/* 語音旁邊不顯示文字稿 */
+.say[data-s] .say-x{display:none!important}
+.say-sec:has(.say-x[open]){border-radius:999px}
+@media(max-width:560px){.say-sec:has(.say-x[open]){border-radius:18px}}
 @media(max-width:560px){.brand .bn{display:none}.ls-btns{grid-template-columns:1fr 1fr}}
 /* EN layout: more air, shorter lines */
 :root{--h1:clamp(36px,5.6vw,60px);--h2:clamp(25px,2.7vw,31px);--h3:19px}
@@ -955,11 +985,11 @@ h1,h2,h3{letter-spacing:-.01em;line-height:1.2}
 </div>
 <nav class="card pop" id="tocPop" hidden aria-label="Site contents">
   <ul class="toc-list toc-tree">
-    <li><a class="toc-h" href="#g-can">Am I eligible?</a><ul><li><a href="#about">About this site</a></li><li><a href="#check">Eligibility check</a></li><li><a href="#foreign">For foreign residents</a></li></ul></li>
-    <li><a class="toc-h" href="#g-how">How to apply</a><ul><li><a href="#warn">Apply first, buy later</a></li><li><a href="#flow">4 steps to apply</a></li><li><a href="#online">Apply without leaving home</a></li><li><a href="#county">Find assistive technology centers & suppliers</a></li></ul></li>
-    <li><a class="toc-h" href="#g-money">How much is covered?</a><ul><li><a href="#calc">Subsidy calculator</a></li><li><a href="#all">All assistive devices</a></li><li><a href="#v3">Smart assistive technology (LTC 3.0)</a></li><li><a href="#home">Home accessibility modification</a></li></ul></li>
-    <li><a class="toc-h" href="#g-learn">Explain it to me</a><ul><li><a href="#dict">Official terms explained</a></li><li><a href="#history">Knowledge base: LTC 1.0 to 3.0</a></li></ul></li>
-    <li><a class="toc-h" href="#g-more">News and official links</a><ul><li><a href="#news">News</a></li><li><a href="#links">Official links</a></li><li><a href="#contact">Feedback</a></li></ul></li>
+    <li data-g="can"><a class="toc-h" href="#g-can">Am I eligible?</a><ul><li><a href="#about">About this site</a></li><li><a href="#check">Eligibility check</a></li><li><a href="#foreign">For foreign residents</a></li></ul></li>
+    <li data-g="how"><a class="toc-h" href="#g-how">How to apply</a><ul><li><a href="#warn">Apply first, buy later</a></li><li><a href="#flow">4 steps to apply</a></li><li><a href="#online">Apply without leaving home</a></li><li><a href="#county">Find assistive technology centers & suppliers</a></li></ul></li>
+    <li data-g="money"><a class="toc-h" href="#g-money">How much is covered?</a><ul><li><a href="#calc">Subsidy calculator</a></li><li><a href="#all">All assistive devices</a></li><li><a href="#v3">Smart assistive technology (LTC 3.0)</a></li><li><a href="#home">Home accessibility modification</a></li></ul></li>
+    <li data-g="learn"><a class="toc-h" href="#g-learn">Explain it to me</a><ul><li><a href="#dict">Official terms explained</a></li><li><a href="#history">Knowledge base: LTC 1.0 to 3.0</a></li></ul></li>
+    <li data-g="more"><a class="toc-h" href="#g-more">News and official links</a><ul><li><a href="#news">News</a></li><li><a href="#links">Official links</a></li><li><a href="#contact">Feedback</a></li></ul></li>
   </ul>
 </nav>
 </header>
@@ -2608,19 +2638,19 @@ const TREE=[['can','Am I eligible?',[['about','About this site'],['check','Eligi
  ['learn','Explain it to me',[['dict','Official terms explained'],['history','Knowledge base: LTC 1.0 to 3.0']]],
  ['more','News and official links',[['news','News'],['links','Official links']]]];
 const G={},S2G={},B=document.body,D=document.documentElement,hd=document.querySelector('header'),mq=matchMedia('(max-width:760px)');
-TREE.forEach((t,i)=>{G[t[0]]=i;t[2].forEach(([id])=>{const e=document.getElementById(id),s=e&&e.closest('#main > section.sec[id]');if(s)S2G[s.id]=t[0]})});
-$('#treeList').innerHTML=TREE.map(([k,t,kids])=>`<li class="br"><a class="br-h" href="#g-${k}"><b>${esc(t)}</b><span class="go" aria-hidden="true">›</span></a><ul class="lv">${kids.map(([id,l])=>`<li><a href="#${id}">${esc(l)}</a></li>`).join('')}</ul></li>`).join('');
+TREE.forEach((t,i)=>{G[t[0]]=i;t[2].forEach(([id])=>{const e=document.getElementById(id),s=e&&e.closest('#main > section.sec[id]');if(s){S2G[s.id]=t[0];s.dataset.g=t[0]}})});
+$('#treeList').innerHTML=TREE.map(([k,t,kids])=>`<li class="br" data-g="${k}"><a class="br-h" href="#g-${k}"><b>${esc(t)}</b><span class="go" aria-hidden="true">›</span></a><ul class="lv">${kids.map(([id,l])=>`<li><a href="#${id}">${esc(l)}</a></li>`).join('')}</ul></li>`).join('');
 let cur=null;
 const mode=()=>B.hasAttribute('data-mode');
 const pad=()=>{const b=$('#treeBar');if(mq.matches&&cur&&!mode()){b.style.top=hd.offsetHeight+'px';D.style.scrollPaddingTop=(hd.offsetHeight+b.offsetHeight+8)+'px'}else D.style.scrollPaddingTop=''};
 function apply(g){
-  cur=g;B.classList.add('tree-on');
+  cur=g;B.classList.add('tree-on');if(g)B.dataset.g=g;else B.removeAttribute('data-g');
   $$('#main > section.sec[id]').forEach(s=>s.classList.toggle('thide',!g||S2G[s.id]!==g));
   ['#top','#viewSw','#tree'].forEach(q=>{const e=$(q);if(e)e.classList.toggle('thide',!!g)});
   ['#treeBar','#treeChips','#treeEnd'].forEach(q=>$(q).classList.toggle('thide',!g));
   if(g){const i=G[g],t=TREE[i],n=TREE[i+1];$('#treeT2').textContent=t[1];
     $('#treeChipsIn').innerHTML=t[2].map(([id,l])=>`<a href="#${id}">${esc(l)}</a>`).join('');
-    $('#treeNext').hidden=!n;if(n){$('#treeNext').href='#g-'+n[0];$('#treeNext').innerHTML=`<span><small>Next topic </small><b>${esc(n[1])}</b></span><i aria-hidden="true">›</i>`}}
+    $('#treeNext').hidden=!n;if(n){$('#treeNext').href='#g-'+n[0];$('#treeNext').dataset.g=n[0];$('#treeNext').innerHTML=`<span><small>Next topic </small><b>${esc(n[1])}</b></span><i aria-hidden="true">›</i>`}}
   pad();onScroll();
 }
 function target(){
