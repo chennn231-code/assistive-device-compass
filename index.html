@@ -542,7 +542,7 @@ footer li::before{border-color:var(--hl)}
 .lk span{display:block;margin-top:4px}
 .links{align-items:stretch}
 .notice .ctl button{font-size:20px}
-h1,h2,h3,.sh p{text-wrap:balance}
+h1,h2,h3,.sh p{text-wrap:pretty}
 
 .hz-res h4{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:var(--mute);margin:14px 0 6px}
 @media(min-width:901px){#hzOut{position:sticky;top:96px}}
@@ -631,7 +631,7 @@ h1,h2,h3,.sh p{text-wrap:balance}
 .pb-bar{display:flex;height:42px;border-radius:12px;overflow:hidden;background:var(--line);font-size:15px;font-weight:700}
 .pb-bar span{display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden;transition:width .5s ease}
 .pg{background:var(--brown);color:var(--bg)}.ps{flex:1;background:light-dark(#e6ddd2,#3a332c);color:var(--ink);justify-content:flex-end}
-.pb:not(.on) .pg{background:light-dark(#a89584,#7a6858)}
+.pb:not(.on) .pg{background:light-dark(#7d6a58,#a08c79)}
 .pb-leg{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px;font-size:14px;color:var(--mute)}
 .pb-leg i,.qleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .pb-leg .dg{background:var(--brown)}.pb-leg .ds{background:light-dark(#e6ddd2,#3a332c)}
@@ -914,7 +914,7 @@ body:has(.pop:not([hidden])) .callbar{display:none}
  .it summary{min-height:40px}
 }
 /* ===== 五大分類的顏色 ===== */
-:root{--g-can:light-dark(#2c6a8c,#8ec3e0);--g-how:light-dark(#367451,#9ed3ac);--g-money:light-dark(#94600f,#e9b768);--g-learn:light-dark(#66579e,#c2b5ef);--g-more:light-dark(#9a4662,#eba4ba)}
+:root{--g-can:light-dark(#2c6a8c,#8ec3e0);--g-how:light-dark(#2f6a49,#9ed3ac);--g-money:light-dark(#845409,#e9b768);--g-learn:light-dark(#66579e,#c2b5ef);--g-more:light-dark(#9a4662,#eba4ba)}
 [data-g=can]{--gc:var(--g-can)}[data-g=how]{--gc:var(--g-how)}[data-g=money]{--gc:var(--g-money)}[data-g=learn]{--gc:var(--g-learn)}[data-g=more]{--gc:var(--g-more)}
 .sec[data-g]{background:color-mix(in srgb,var(--gc) 7%,var(--bg))}
 .sec.soft[data-g]{background:color-mix(in srgb,var(--gc) 12%,var(--bg))}
@@ -951,6 +951,47 @@ body[data-tree-early=root] .tree-home{display:block!important}
 .tl-d summary::after{content:"＋";margin-left:6px}.tl-d[open] summary::after{content:"－"}
 .tl-d p{margin-top:2px}
 @media(min-width:761px){.tl-d>summary{display:none}.tl .ae{margin-bottom:8px}}
+.th-note{margin:-10px 0 22px;font-size:14px;color:var(--mute)}.th-note a{color:inherit}
+.tb-t{margin:0;font-weight:700}
+/* ===== 第二輪審查修正 ===== */
+html{scroll-padding-top:72px}
+.sit-h{font:700 15px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin:0 0 10px;letter-spacing:.04em}
+.sit{margin:0 0 30px;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.sit a{display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;gap:2px 12px;padding:14px 16px;color:var(--ink);text-decoration:none}
+.sit a+a{border-top:1px solid var(--line)}
+.sit a b{font-size:18px;line-height:1.4}
+.sit a span{grid-column:1;font-size:14px;line-height:1.55;color:var(--mute)}
+.sit a::after{content:"›";grid-column:2;grid-row:1/3;font-size:26px;line-height:1;color:var(--brown)}
+.sit a:active{background:var(--soft)}
+.toc-lang{display:none}
+.ft-d{margin-top:4px;font-size:14px;color:inherit;opacity:.85}.ft-d summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}.ft-d p{margin:6px 0 0}
+.say[data-s] .say-sp,.say[data-s] .ls-p.wip{display:none!important}
+.say-sec{box-shadow:none}
+.sh p{text-wrap:pretty}
+.top{transition:transform .25s ease}
+.tree-bar{transition:top .25s ease}
+@media(max-width:760px){
+ body.tree-on #about .ph{display:none}
+ body.tree-on #viewSw{display:none}
+ body.tree-on .sec{padding-top:36px}
+ body.tree-on .k-step{display:none}
+ body.hd-hide .top{transform:translateY(-100%)}
+ body.hd-hide .tree-bar{top:0!important}
+ .top .langsw{display:none}
+ .toc-lang{display:block}
+ .top #setBtn .hide-m,.top #tocBtn .hide-m{display:inline}
+ .top #setBtn,.top #tocBtn{padding:0 12px}
+ .notice .ctl{display:none}
+ .notice .wrap{grid-template-areas:"lb lb" "msg msg"}
+ body{padding-bottom:0}
+ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+ body.tree-on .hero::after{background:linear-gradient(to top,rgba(30,20,12,.86) 0%,rgba(30,20,12,.6) 52%,rgba(30,20,12,.12) 88%)}
+ .say[data-s]{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px}
+ .say[data-s] .say-l{width:auto;height:auto;background:none!important;font-size:14px;gap:4px;padding:0 4px 0 2px;border-radius:0;white-space:nowrap}
+ .say[data-s] .say-l svg{width:20px;height:20px}
+ .say[data-s] .ls-p{flex:1 1 60px;width:auto;min-width:0;padding:6px 4px!important}
+}
+@media(max-width:360px){.top #setBtn .hide-m{display:none}}
 /* 語音旁邊不顯示文字稿 */
 .say[data-s] .say-x{display:none!important}
 .say-sec:has(.say-x[open]){border-radius:999px}
@@ -969,8 +1010,8 @@ body[data-tree-early=root] .tree-home{display:block!important}
   </a>
   <a class="tb" href="#all" id="toSearch" aria-label="搜尋輔具"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="hide-m">搜尋輔具</span></a>
   <a class="tb langsw" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
-  <button class="tb" id="setBtn" aria-expanded="false" aria-controls="setPop">Aa<span class="hide-m">閱讀設定</span></button>
-  <button class="tb" id="tocBtn" aria-expanded="false" aria-controls="tocPop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="hide-m">目錄</span></button>
+  <button class="tb" id="setBtn" aria-expanded="false" aria-controls="setPop" aria-label="閱讀設定">Aa<span class="hide-m">閱讀設定</span></button>
+  <button class="tb" id="tocBtn" aria-expanded="false" aria-controls="tocPop" aria-label="目錄"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="hide-m">目錄</span></button>
   <a class="tb call hide-m" href="tel:1966">長照專線 1966</a>
 </div>
 <div class="card pop" id="setPop" hidden>
@@ -989,16 +1030,17 @@ body[data-tree-early=root] .tree-home{display:block!important}
 </div>
 <nav class="card pop" id="tocPop" hidden aria-label="網站目錄">
   <ul class="toc-list toc-tree">
-    <li data-g="can"><a class="toc-h" href="#g-can">我能申請嗎</a><ul><li><a href="#about">網站說明</a></li><li><a href="#check">資格檢查</a></li><li><a href="#foreign">外籍人士專區</a></li></ul></li>
+    <li data-g="can"><a class="toc-h" href="#g-can">我能申請嗎</a><ul><li><a href="#check">資格檢查</a></li><li><a href="#foreign">外籍人士專區</a></li><li><a href="#about">網站說明</a></li></ul></li>
     <li data-g="how"><a class="toc-h" href="#g-how">怎麼申請</a><ul><li><a href="#warn">先申請，再購買</a></li><li><a href="#flow">申請四步驟</a></li><li><a href="#online">不用出門也能辦</a></li><li><a href="#county">找輔具中心和輔具店</a></li></ul></li>
     <li data-g="money"><a class="toc-h" href="#g-money">能補多少錢</a><ul><li><a href="#calc">補助試算</a></li><li><a href="#all">全部輔具查詢</a></li><li><a href="#v3">智慧輔具專區（長照 3.0）</a></li><li><a href="#home">居家無障礙改善</a></li></ul></li>
     <li data-g="learn"><a class="toc-h" href="#g-learn">看不懂查這裡</a><ul><li><a href="#dict">公文名詞翻譯</a></li><li><a href="#history">小知識：長照 1.0 到 3.0</a></li></ul></li>
     <li data-g="more"><a class="toc-h" href="#g-more">消息與官方連結</a><ul><li><a href="#news">最新消息</a></li><li><a href="#links">官方連結</a></li><li><a href="#contact">意見回饋</a></li></ul></li>
+    <li class="toc-lang"><a class="toc-h" href="en/" hreflang="en" lang="en">English version</a></li>
   </ul>
 </nav>
 </header>
 
-<div id="main">
+<div id="main" role="main">
 <div class="notice" role="region" aria-label="最新公告"><div class="wrap">
   <span class="lb">最新公告</span>
   <a class="msg" id="msg" href="#news"></a>
@@ -1027,10 +1069,18 @@ body[data-tree-early=root] .tree-home{display:block!important}
 <div class="sharebar" id="shareBar" hidden role="status"><div class="wrap"><b>這是家人分享給你的試算結果</b><span>內容只存在網址裡，本站沒有保存任何資料</span></div></div>
 <nav class="tree-home thide" id="tree" aria-labelledby="treeT"><div class="wrap">
   <h2 id="treeT">你想知道什麼？</h2>
-  <p class="th-p">點一個分類，只會看到那一部分的內容</p>
-  <ul class="tree-list" id="treeList"><li class="br" data-g="can"><a class="br-h" href="#g-can"><b>我能申請嗎</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#about">網站說明</a></li><li><a href="#check">資格檢查</a></li><li><a href="#foreign">外籍人士專區</a></li></ul></li><li class="br" data-g="how"><a class="br-h" href="#g-how"><b>怎麼申請</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#warn">先申請，再購買</a></li><li><a href="#flow">申請四步驟</a></li><li><a href="#online">不用出門也能辦</a></li><li><a href="#county">找輔具中心和輔具店</a></li></ul></li><li class="br" data-g="money"><a class="br-h" href="#g-money"><b>能補多少錢</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#calc">補助試算</a></li><li><a href="#all">全部輔具查詢</a></li><li><a href="#v3">智慧輔具專區（長照 3.0）</a></li><li><a href="#home">居家無障礙改善</a></li></ul></li><li class="br" data-g="learn"><a class="br-h" href="#g-learn"><b>看不懂查這裡</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#dict">公文名詞翻譯</a></li><li><a href="#history">小知識：長照 1.0 到 3.0</a></li></ul></li><li class="br" data-g="more"><a class="br-h" href="#g-more"><b>消息與官方連結</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#news">最新消息</a></li><li><a href="#links">官方連結</a></li></ul></li></ul>
+  <p class="th-p">選你現在最想知道的事，一次看一類</p>
+  <p class="th-note"><a href="#about">這是民間整理的衛教資訊，不是政府網站</a>，能不能補助、補多少，都以政府審核為準</p>
+  <h3 class="sit-h">依你的狀況</h3>
+  <div class="sit">
+    <a href="#check" data-mode="guide"><b>我要幫家人辦補助</b><span>從頭帶你走：能不能申請、怎麼申請、能補多少</span></a>
+    <a href="#calc" data-mode="have"><b>我已經有評估單或核定</b><span>直接算錢、看要帶的文件、找輔具中心和店家</span></a>
+    <a href="#all" data-mode="item"><b>我想查某一種輔具</b><span>不知道正式名稱也沒關係，打「浴室會滑」「抱不動」就能找</span></a>
+  </div>
+  <h3 class="sit-h">依主題</h3>
+  <ul class="tree-list" id="treeList"><li class="br" data-g="can"><a class="br-h" href="#g-can"><b>我能申請嗎</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#check">資格檢查</a></li><li><a href="#foreign">外籍人士專區</a></li><li><a href="#about">網站說明</a></li></ul></li><li class="br" data-g="how"><a class="br-h" href="#g-how"><b>怎麼申請</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#warn">先申請，再購買</a></li><li><a href="#flow">申請四步驟</a></li><li><a href="#online">不用出門也能辦</a></li><li><a href="#county">找輔具中心和輔具店</a></li></ul></li><li class="br" data-g="money"><a class="br-h" href="#g-money"><b>能補多少錢</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#calc">補助試算</a></li><li><a href="#all">全部輔具查詢</a></li><li><a href="#v3">智慧輔具專區（長照 3.0）</a></li><li><a href="#home">居家無障礙改善</a></li></ul></li><li class="br" data-g="learn"><a class="br-h" href="#g-learn"><b>看不懂查這裡</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#dict">公文名詞翻譯</a></li><li><a href="#history">小知識：長照 1.0 到 3.0</a></li></ul></li><li class="br" data-g="more"><a class="br-h" href="#g-more"><b>消息與官方連結</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#news">最新消息</a></li><li><a href="#links">官方連結</a></li><li><a href="#contact">意見回饋</a></li></ul></li></ul>
 </div></nav>
-<div class="tree-bar thide" id="treeBar"><div class="wrap"><a class="tb-back" href="#tree">‹ 全部分類</a><b class="tb-t" id="treeT2"></b></div></div>
+<div class="tree-bar thide" id="treeBar"><div class="wrap"><a class="tb-back" href="#tree">‹ 全部分類</a><h1 class="tb-t" id="treeT2"></h1></div></div>
 <nav class="tree-chips thide" id="treeChips" aria-label="這個分類的內容"><div class="wrap" id="treeChipsIn"></div></nav>
 <section class="sec" id="about"><div class="wrap about">
   <div class="ph" data-img="portrait" role="img" aria-label="年輕的手輕輕覆在長輩的手上"></div>
@@ -1661,7 +1711,7 @@ body[data-tree-early=root] .tree-home{display:block!important}
     <li>資格與金額以主管機關核定為準；快篩與試算只是初步參考，不構成法律、醫療或財務建議</li>
     <li>不代辦申請、不收取費用，也未與任何輔具廠商合作或推薦特定品牌</li>
     <li>本站不蒐集個人資料，勾選與設定只存在你自己的瀏覽器裡；網頁字型由 Google Fonts 載入，連到外部網站時以該網站的規定為準</li>
-    <li>網頁中的語音都是 AI 合成，三種語言用同一個 AI 設計的溫柔女聲（不是真人錄音）：國語用 Breeze TTS 2（Hugging Face：BreezeBlue/Breeze-TTS-2，限研究與非商業用途），尚未完成的區塊暫用你裝置內建的語音；台語用 Taigi CosyVoice3（Hugging Face：leon80148/taigi-cosyvoice3-voice-clone，研究試用模型）；客語用「臺灣客語語音合成系統」（研發團隊李鴻欣、陳力瑋，合作單位國立聯合大學智慧客家實驗室，四縣腔）　台語、客語正在請會說的人確認</li>
+    <li>網頁中的語音都是 AI 合成，不是真人錄音<details class="ft-d"><summary>語音技術與授權</summary><p>網頁中的語音都是 AI 合成，三種語言用同一個 AI 設計的溫柔女聲（不是真人錄音）：國語用 Breeze TTS 2（Hugging Face：BreezeBlue/Breeze-TTS-2，限研究與非商業用途），尚未完成的區塊暫用你裝置內建的語音；台語用 Taigi CosyVoice3（Hugging Face：leon80148/taigi-cosyvoice3-voice-clone，研究試用模型）；客語用「臺灣客語語音合成系統」（研發團隊李鴻欣、陳力瑋，合作單位國立聯合大學智慧客家實驗室，四縣腔）　台語、客語正在請會說的人確認</p></details></li>
     <li>文中提到的醫院、基金會、機構名稱，只用來說明服務地點，資料取自政府公告，不代表推薦或合作</li>
   </ul>
   <p class="small">資料依據：《長期照顧服務申請及給付辦法》附表四與附表四之一（115 年 7 月 1 日施行）、《身心障礙者輔具費用補助辦法》附表（112 年 1 月 1 日施行）、《身心障礙者醫療復健費用及醫療輔具補助辦法》附表（111 年 1 月 1 日施行）、衛福部及各縣市政府公告　整理日期：<span class="dateTxt">2026 年 11 月 30 日</span>　網站圖片為情境示意，不代表特定個人、個案或產品</p>
@@ -1749,7 +1799,7 @@ const NEWS=[
 const dt=d=>{const [y,m,dd]=d.split('-');return `${y} 年 ${+m} 月 ${+dd} 日`};
 $('#newsList').innerHTML=NEWS.map(n=>`<li><time datetime="${n.d}">${dt(n.d)}</time><div><h3>${esc(n.h)}<span class="nt">${esc(n.t)}</span></h3><p>${esc(n.s)}</p><a class="src" href="${esc(n.u)}" rel="noopener">看原始來源：${esc(n.src)}</a></div></li>`).join('');
 /* 公告輪播：一次一則，比跑馬燈好讀 */
-let ni=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,timer;
+let ni=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(max-width:760px)').matches,timer;
 const showN=i=>{ni=(i+NEWS.length)%NEWS.length;const n=NEWS[ni],m=$('#msg');m.style.opacity=0;setTimeout(()=>{m.innerHTML=`<b>${n.d.slice(5).replace('-','/')}</b>${esc(n.h)}`;m.style.opacity=1},150)};
 const tick=()=>{clearInterval(timer);if(!paused)timer=setInterval(()=>showN(ni+1),6000)};
 $('#nPrev').addEventListener('click',()=>{showN(ni-1);tick()});$('#nNext').addEventListener('click',()=>{showN(ni+1);tick()});
@@ -2282,7 +2332,7 @@ const onScroll=()=>{
   $('#progBar').style.width=(max>0?Math.min(100,st/max*100):0)+'%';
   const vis=secEls.map((el,i)=>[el,i]).filter(([el])=>el&&!el.classList.contains('mhide')&&el.getClientRects().length);
   let cur=-1,k=-1;vis.forEach(([el,i],j)=>{if(el.getBoundingClientRect().top<innerHeight*.35){cur=i;k=j}});
-  $('#bnNow').textContent=cur>=0?`${k+1}／${vis.length}・${SECS[cur][1]}`:'';
+  $('#bnNow').textContent=cur>=0?SECS[cur][1]:'';
   $$('#tocPop a').forEach(a=>a.classList.toggle('on',cur>=0&&a.getAttribute('href')==='#'+SECS[cur][0]));
   ticking=false;
 };
@@ -2638,11 +2688,11 @@ function fitBars(){$$('.pb-bar span[data-l]').forEach(s=>{s.textContent=s.datase
 addEventListener('resize',()=>{clearTimeout(window.__fb);window.__fb=setTimeout(fitBars,150)});
 /* ===== 手機版：樹狀分類 ===== */
 (()=>{
-const TREE=[['can','我能申請嗎',[['about','網站說明'],['check','資格檢查'],['foreign','外籍人士專區']]],
+const TREE=[['can','我能申請嗎',[['check','資格檢查'],['foreign','外籍人士專區'],['about','網站說明']]],
  ['how','怎麼申請',[['warn','先申請，再購買'],['flow','申請四步驟'],['online','不用出門也能辦'],['county','找輔具中心和輔具店']]],
  ['money','能補多少錢',[['calc','補助試算'],['all','全部輔具查詢'],['v3','智慧輔具專區（長照 3.0）'],['home','居家無障礙改善']]],
  ['learn','看不懂查這裡',[['dict','公文名詞翻譯'],['history','小知識：長照 1.0 到 3.0']]],
- ['more','消息與官方連結',[['news','最新消息'],['links','官方連結']]]];
+ ['more','消息與官方連結',[['news','最新消息'],['links','官方連結'],['contact','意見回饋']]]];
 const G={},S2G={},B=document.body,D=document.documentElement,hd=document.querySelector('header'),mq=matchMedia('(max-width:760px)');
 TREE.forEach((t,i)=>{G[t[0]]=i;t[2].forEach(([id])=>{const e=document.getElementById(id),s=e&&e.closest('#main > section.sec[id]');if(s){S2G[s.id]=t[0];s.dataset.g=t[0]}})});
 let cur=null;
@@ -2672,7 +2722,7 @@ function go(scroll){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     if(mode()||to===undefined)return;
     if(!mq.matches){if(g&&to===null){const f=document.getElementById(TREE[G[g]][2][0][0]);if(f)f.scrollIntoView({block:'start'})}return}
-    if(to==='tree'||(!to&&prev)){$('#tree').scrollIntoView({block:'start'});return}
+    if(to==='tree'||(!to&&!g&&prev)){$('#tree').scrollIntoView({block:'start'});return}
     if(!to){scrollTo({top:0});return}
     const el=document.getElementById(to);if(el)el.scrollIntoView({block:'start'});
   }));
@@ -2686,6 +2736,14 @@ new MutationObserver(pad).observe(B,{attributes:true,attributeFilter:['data-mode
 addEventListener('scroll',()=>{if(!cur||!mq.matches)return;const lim=innerHeight*.4;let on=null;const as=$$('#treeChipsIn a');as.forEach(a=>{const el=document.getElementById(a.getAttribute('href').slice(1));if(el&&el.getClientRects().length&&el.getBoundingClientRect().top<lim)on=a});as.forEach(a=>a.classList.toggle('on',a===on))},{passive:true});
 if(!location.hash&&!$('#shareBar').hidden)history.replaceState(null,'','#calc');
 go(false);if(location.hash)setTimeout(()=>go(true),350);
+
+/* 第二輪審查：狀況入口、手機往下捲時收起上方工具列、步驟小標 */
+{const home=document.createComment('about-home'),ab=$('#about');ab.before(home);const place=()=>{if(mq.matches)$('#foreign').after(ab);else home.after(ab)};place();mq.addEventListener('change',place)}
+$$('.sit a[data-mode]').forEach(a=>a.addEventListener('click',()=>setMode(a.dataset.mode)));
+$$('.sh .k').forEach(k=>{if(/^(第.步|Step \d)$/.test(k.textContent.trim()))k.classList.add('k-step')});
+{let lastY=scrollY;addEventListener('scroll',()=>{const y=scrollY,on=mq.matches&&cur&&!mode()&&!document.querySelector('.pop:not([hidden])');
+  if(!on||y<160||y<lastY-6)B.classList.remove('hd-hide');else if(y>lastY+6)B.classList.add('hd-hide');
+  if(Math.abs(y-lastY)>6)lastY=y},{passive:true})}
 })();
 
 }

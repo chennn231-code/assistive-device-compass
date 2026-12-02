@@ -544,7 +544,7 @@ footer li::before{border-color:var(--hl)}
 .lk span{display:block;margin-top:4px}
 .links{align-items:stretch}
 .notice .ctl button{font-size:20px}
-h1,h2,h3,.sh p{text-wrap:balance}
+h1,h2,h3,.sh p{text-wrap:pretty}
 
 .hz-res h4{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:var(--mute);margin:14px 0 6px}
 @media(min-width:901px){#hzOut{position:sticky;top:96px}}
@@ -633,7 +633,7 @@ h1,h2,h3,.sh p{text-wrap:balance}
 .pb-bar{display:flex;height:42px;border-radius:12px;overflow:hidden;background:var(--line);font-size:15px;font-weight:700}
 .pb-bar span{display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden;transition:width .5s ease}
 .pg{background:var(--brown);color:var(--bg)}.ps{flex:1;background:light-dark(#e6ddd2,#3a332c);color:var(--ink);justify-content:flex-end}
-.pb:not(.on) .pg{background:light-dark(#a89584,#7a6858)}
+.pb:not(.on) .pg{background:light-dark(#7d6a58,#a08c79)}
 .pb-leg{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px;font-size:14px;color:var(--mute)}
 .pb-leg i,.qleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .pb-leg .dg{background:var(--brown)}.pb-leg .ds{background:light-dark(#e6ddd2,#3a332c)}
@@ -916,7 +916,7 @@ body:has(.pop:not([hidden])) .callbar{display:none}
  .it summary{min-height:40px}
 }
 /* ===== 五大分類的顏色 ===== */
-:root{--g-can:light-dark(#2c6a8c,#8ec3e0);--g-how:light-dark(#367451,#9ed3ac);--g-money:light-dark(#94600f,#e9b768);--g-learn:light-dark(#66579e,#c2b5ef);--g-more:light-dark(#9a4662,#eba4ba)}
+:root{--g-can:light-dark(#2c6a8c,#8ec3e0);--g-how:light-dark(#2f6a49,#9ed3ac);--g-money:light-dark(#845409,#e9b768);--g-learn:light-dark(#66579e,#c2b5ef);--g-more:light-dark(#9a4662,#eba4ba)}
 [data-g=can]{--gc:var(--g-can)}[data-g=how]{--gc:var(--g-how)}[data-g=money]{--gc:var(--g-money)}[data-g=learn]{--gc:var(--g-learn)}[data-g=more]{--gc:var(--g-more)}
 .sec[data-g]{background:color-mix(in srgb,var(--gc) 7%,var(--bg))}
 .sec.soft[data-g]{background:color-mix(in srgb,var(--gc) 12%,var(--bg))}
@@ -953,6 +953,47 @@ body[data-tree-early=root] .tree-home{display:block!important}
 .tl-d summary::after{content:"＋";margin-left:6px}.tl-d[open] summary::after{content:"－"}
 .tl-d p{margin-top:2px}
 @media(min-width:761px){.tl-d>summary{display:none}.tl .ae{margin-bottom:8px}}
+.th-note{margin:-10px 0 22px;font-size:14px;color:var(--mute)}.th-note a{color:inherit}
+.tb-t{margin:0;font-weight:700}
+/* ===== 第二輪審查修正 ===== */
+html{scroll-padding-top:72px}
+.sit-h{font:700 15px/1.4 "Source Sans 3","Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans TC",sans-serif;color:var(--mute);margin:0 0 10px;letter-spacing:.04em}
+.sit{margin:0 0 30px;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.sit a{display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;gap:2px 12px;padding:14px 16px;color:var(--ink);text-decoration:none}
+.sit a+a{border-top:1px solid var(--line)}
+.sit a b{font-size:18px;line-height:1.4}
+.sit a span{grid-column:1;font-size:14px;line-height:1.55;color:var(--mute)}
+.sit a::after{content:"›";grid-column:2;grid-row:1/3;font-size:26px;line-height:1;color:var(--brown)}
+.sit a:active{background:var(--soft)}
+.toc-lang{display:none}
+.ft-d{margin-top:4px;font-size:14px;color:inherit;opacity:.85}.ft-d summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}.ft-d p{margin:6px 0 0}
+.say[data-s] .say-sp,.say[data-s] .ls-p.wip{display:none!important}
+.say-sec{box-shadow:none}
+.sh p{text-wrap:pretty}
+.top{transition:transform .25s ease}
+.tree-bar{transition:top .25s ease}
+@media(max-width:760px){
+ body.tree-on #about .ph{display:none}
+ body.tree-on #viewSw{display:none}
+ body.tree-on .sec{padding-top:36px}
+ body.tree-on .k-step{display:none}
+ body.hd-hide .top{transform:translateY(-100%)}
+ body.hd-hide .tree-bar{top:0!important}
+ .top .langsw{display:none}
+ .toc-lang{display:block}
+ .top #setBtn .hide-m,.top #tocBtn .hide-m{display:inline}
+ .top #setBtn,.top #tocBtn{padding:0 12px}
+ .notice .ctl{display:none}
+ .notice .wrap{grid-template-areas:"lb lb" "msg msg"}
+ body{padding-bottom:0}
+ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+ body.tree-on .hero::after{background:linear-gradient(to top,rgba(30,20,12,.86) 0%,rgba(30,20,12,.6) 52%,rgba(30,20,12,.12) 88%)}
+ .say[data-s]{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px}
+ .say[data-s] .say-l{width:auto;height:auto;background:none!important;font-size:14px;gap:4px;padding:0 4px 0 2px;border-radius:0;white-space:nowrap}
+ .say[data-s] .say-l svg{width:20px;height:20px}
+ .say[data-s] .ls-p{flex:1 1 60px;width:auto;min-width:0;padding:6px 4px!important}
+}
+@media(max-width:360px){.top #setBtn .hide-m{display:none}}
 /* 語音旁邊不顯示文字稿 */
 .say[data-s] .say-x{display:none!important}
 .say-sec:has(.say-x[open]){border-radius:999px}
@@ -982,8 +1023,8 @@ h1,h2,h3{letter-spacing:-.01em;line-height:1.2}
   </a>
   <a class="tb" href="#all" id="toSearch" aria-label="Search devices"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="hide-m">Search devices</span></a>
   <a class="tb langsw" href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW" aria-label="切換到中文版">中文</a>
-  <button class="tb" id="setBtn" aria-expanded="false" aria-controls="setPop">Aa <span class="hide-m">Display settings</span></button>
-  <button class="tb" id="tocBtn" aria-expanded="false" aria-controls="tocPop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="hide-m">Contents</span></button>
+  <button class="tb" id="setBtn" aria-expanded="false" aria-controls="setPop" aria-label="Display settings">Aa <span class="hide-m">Display settings</span></button>
+  <button class="tb" id="tocBtn" aria-expanded="false" aria-controls="tocPop" aria-label="Contents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="hide-m">Contents</span></button>
   <a class="tb call hide-m" href="tel:1966">LTC hotline 1966</a>
 </div>
 <div class="card pop" id="setPop" hidden>
@@ -1002,16 +1043,17 @@ h1,h2,h3{letter-spacing:-.01em;line-height:1.2}
 </div>
 <nav class="card pop" id="tocPop" hidden aria-label="Site contents">
   <ul class="toc-list toc-tree">
-    <li data-g="can"><a class="toc-h" href="#g-can">Am I eligible?</a><ul><li><a href="#about">About this site</a></li><li><a href="#check">Eligibility check</a></li><li><a href="#foreign">For foreign residents</a></li></ul></li>
+    <li data-g="can"><a class="toc-h" href="#g-can">Am I eligible?</a><ul><li><a href="#check">Eligibility check</a></li><li><a href="#foreign">For foreign residents</a></li><li><a href="#about">About this site</a></li></ul></li>
     <li data-g="how"><a class="toc-h" href="#g-how">How to apply</a><ul><li><a href="#warn">Apply first, buy later</a></li><li><a href="#flow">4 steps to apply</a></li><li><a href="#online">Apply without leaving home</a></li><li><a href="#county">Find assistive technology centers & suppliers</a></li></ul></li>
     <li data-g="money"><a class="toc-h" href="#g-money">How much is covered?</a><ul><li><a href="#calc">Subsidy calculator</a></li><li><a href="#all">All assistive devices</a></li><li><a href="#v3">Smart assistive technology (LTC 3.0)</a></li><li><a href="#home">Home accessibility modification</a></li></ul></li>
     <li data-g="learn"><a class="toc-h" href="#g-learn">Explain it to me</a><ul><li><a href="#dict">Official terms explained</a></li><li><a href="#history">Knowledge base: LTC 1.0 to 3.0</a></li></ul></li>
     <li data-g="more"><a class="toc-h" href="#g-more">News and official links</a><ul><li><a href="#news">News</a></li><li><a href="#links">Official links</a></li><li><a href="#contact">Feedback</a></li></ul></li>
+    <li class="toc-lang"><a class="toc-h" href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">中文版</a></li>
   </ul>
 </nav>
 </header>
 
-<div id="main">
+<div id="main" role="main">
 <div class="notice" role="region" aria-label="Latest notices"><div class="wrap">
   <span class="lb">Latest notices</span>
   <a class="msg" id="msg" href="#news"></a>
@@ -1040,10 +1082,18 @@ h1,h2,h3{letter-spacing:-.01em;line-height:1.2}
 <div class="sharebar" id="shareBar" hidden role="status"><div class="wrap"><b>This calculation was shared with you by a family member </b><span>Stored only in the link — we keep no data</span></div></div>
 <nav class="tree-home thide" id="tree" aria-labelledby="treeT"><div class="wrap">
   <h2 id="treeT">What would you like to know?</h2>
-  <p class="th-p">Tap a topic to see only that part</p>
-  <ul class="tree-list" id="treeList"><li class="br" data-g="can"><a class="br-h" href="#g-can"><b>Am I eligible?</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#about">About this site</a></li><li><a href="#check">Eligibility check</a></li><li><a href="#foreign">For foreign residents</a></li></ul></li><li class="br" data-g="how"><a class="br-h" href="#g-how"><b>How to apply</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#warn">Apply first, buy later</a></li><li><a href="#flow">4 steps to apply</a></li><li><a href="#online">Apply without leaving home</a></li><li><a href="#county">Find assistive technology centers & suppliers</a></li></ul></li><li class="br" data-g="money"><a class="br-h" href="#g-money"><b>How much is covered?</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#calc">Subsidy calculator</a></li><li><a href="#all">All assistive devices</a></li><li><a href="#v3">Smart assistive technology (LTC 3.0)</a></li><li><a href="#home">Home accessibility modification</a></li></ul></li><li class="br" data-g="learn"><a class="br-h" href="#g-learn"><b>Explain it to me</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#dict">Official terms explained</a></li><li><a href="#history">Knowledge base: LTC 1.0 to 3.0</a></li></ul></li><li class="br" data-g="more"><a class="br-h" href="#g-more"><b>News and official links</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#news">News</a></li><li><a href="#links">Official links</a></li></ul></li></ul>
+  <p class="th-p">Pick what you want to know now, one topic at a time</p>
+  <p class="th-note"><a href="#about">This is an independent information guide, not a government website</a>, and eligibility and amounts are always decided by government review</p>
+  <h3 class="sit-h">By your situation</h3>
+  <div class="sit">
+    <a href="#check" data-mode="guide"><b>I’m applying for a family member </b><span>Eligibility, how to apply and costs, step by step</span></a>
+    <a href="#calc" data-mode="have"><b>I already have an assessment or approval </b><span>Calculator, documents, centers and suppliers</span></a>
+    <a href="#all" data-mode="item"><b>I’m looking for a specific device </b><span>No official name needed — try “slippery bathroom”</span></a>
+  </div>
+  <h3 class="sit-h">By topic</h3>
+  <ul class="tree-list" id="treeList"><li class="br" data-g="can"><a class="br-h" href="#g-can"><b>Am I eligible?</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#check">Eligibility check</a></li><li><a href="#foreign">For foreign residents</a></li><li><a href="#about">About this site</a></li></ul></li><li class="br" data-g="how"><a class="br-h" href="#g-how"><b>How to apply</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#warn">Apply first, buy later</a></li><li><a href="#flow">4 steps to apply</a></li><li><a href="#online">Apply without leaving home</a></li><li><a href="#county">Find assistive technology centers & suppliers</a></li></ul></li><li class="br" data-g="money"><a class="br-h" href="#g-money"><b>How much is covered?</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#calc">Subsidy calculator</a></li><li><a href="#all">All assistive devices</a></li><li><a href="#v3">Smart assistive technology (LTC 3.0)</a></li><li><a href="#home">Home accessibility modification</a></li></ul></li><li class="br" data-g="learn"><a class="br-h" href="#g-learn"><b>Explain it to me</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#dict">Official terms explained</a></li><li><a href="#history">Knowledge base: LTC 1.0 to 3.0</a></li></ul></li><li class="br" data-g="more"><a class="br-h" href="#g-more"><b>News and official links</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#news">News</a></li><li><a href="#links">Official links</a></li><li><a href="#contact">Feedback</a></li></ul></li></ul>
 </div></nav>
-<div class="tree-bar thide" id="treeBar"><div class="wrap"><a class="tb-back" href="#tree">‹ All topics</a><b class="tb-t" id="treeT2"></b></div></div>
+<div class="tree-bar thide" id="treeBar"><div class="wrap"><a class="tb-back" href="#tree">‹ All topics</a><h1 class="tb-t" id="treeT2"></h1></div></div>
 <nav class="tree-chips thide" id="treeChips" aria-label="In this topic"><div class="wrap" id="treeChipsIn"></div></nav>
 <section class="sec" id="about"><div class="wrap about">
   <div class="ph" data-img="portrait" role="img" aria-label="Young hands gently resting on an older person’s hands"></div>
@@ -1674,7 +1724,7 @@ h1,h2,h3{letter-spacing:-.01em;line-height:1.2}
     <li>Eligibility and amounts are decided by the authorities; our tools are estimates, not legal, medical or financial advice</li>
     <li>We don’t file applications, charge fees, partner with suppliers or recommend brands</li>
     <li>No personal data collected; settings stay in your browser. Fonts load from Google Fonts; external sites have their own policies</li>
-    <li>All audio is AI-generated, using one gentle AI-designed female voice for all three languages (not a real person): Mandarin uses Breeze TTS 2 (Hugging Face: BreezeBlue/Breeze-TTS-2, research and non-commercial use), with your device’s built-in voice for sections not yet done; Taiwanese uses Taigi CosyVoice3 (Hugging Face: leon80148/taigi-cosyvoice3-voice-clone, research trial model); Hakka uses the Taiwanese Hakka Text-to-Speech System (Hung-Shin Lee, Li-Wei Chen and the National United University Smart Hakka Lab; Sixian accent). Taiwanese and Hakka are being checked by native speakers</li>
+    <li>All audio on this site is AI-generated, not recorded by a person<details class="ft-d"><summary>Voice technology and licenses</summary><p>All audio is AI-generated, using one gentle AI-designed female voice for all three languages (not a real person): Mandarin uses Breeze TTS 2 (Hugging Face: BreezeBlue/Breeze-TTS-2, research and non-commercial use), with your device’s built-in voice for sections not yet done; Taiwanese uses Taigi CosyVoice3 (Hugging Face: leon80148/taigi-cosyvoice3-voice-clone, research trial model); Hakka uses the Taiwanese Hakka Text-to-Speech System (Hung-Shin Lee, Li-Wei Chen and the National United University Smart Hakka Lab; Sixian accent). Taiwanese and Hakka are being checked by native speakers</p></details></li>
     <li>Organizations are named only as service locations, from government data — no endorsement implied</li>
   </ul>
   <p class="small">Sources: LTC Benefit Regulations Schedules 4 and 4-1 (effective July 1, 2026); Disability Assistive Device Subsidy Regulations schedule (effective January 1, 2023); Medical Rehabilitation and Medical Assistive Device Subsidy Regulations schedule (effective January 1, 2022); MOHW and local announcements. Updated: <span class="dateTxt">November 30, 2026</span>. Photos are illustrative only</p>
@@ -1762,7 +1812,7 @@ const NEWS=[
 const dt=d=>{const [y,m,dd]=d.split('-');return `${['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]} ${+dd}, ${y}`};
 $('#newsList').innerHTML=NEWS.map(n=>`<li><time datetime="${n.d}">${dt(n.d)}</time><div><h3>${esc(n.h)}<span class="nt">${esc(n.t)}</span></h3><p>${esc(n.s)}</p><a class="src" href="${esc(n.u)}" rel="noopener">Original source: ${esc(n.src)}</a></div></li>`).join('');
 /* 公告輪播: 一次一則, 比跑馬燈好讀 */
-let ni=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,timer;
+let ni=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(max-width:760px)').matches,timer;
 const showN=i=>{ni=(i+NEWS.length)%NEWS.length;const n=NEWS[ni],m=$('#msg');m.style.opacity=0;setTimeout(()=>{m.innerHTML=`<b>${n.d.slice(5).replace('-','/')}</b>${esc(n.h)}`;m.style.opacity=1},150)};
 const tick=()=>{clearInterval(timer);if(!paused)timer=setInterval(()=>showN(ni+1),6000)};
 $('#nPrev').addEventListener('click',()=>{showN(ni-1);tick()});$('#nNext').addEventListener('click',()=>{showN(ni+1);tick()});
@@ -2295,7 +2345,7 @@ const onScroll=()=>{
   $('#progBar').style.width=(max>0?Math.min(100,st/max*100):0)+'%';
   const vis=secEls.map((el,i)=>[el,i]).filter(([el])=>el&&!el.classList.contains('mhide')&&el.getClientRects().length);
   let cur=-1,k=-1;vis.forEach(([el,i],j)=>{if(el.getBoundingClientRect().top<innerHeight*.35){cur=i;k=j}});
-  $('#bnNow').textContent=cur>=0?`${k+1}/${vis.length} · ${SECS[cur][1]}`:'';
+  $('#bnNow').textContent=cur>=0?SECS[cur][1]:'';
   $$('#tocPop a').forEach(a=>a.classList.toggle('on',cur>=0&&a.getAttribute('href')==='#'+SECS[cur][0]));
   ticking=false;
 };
@@ -2651,11 +2701,11 @@ function fitBars(){$$('.pb-bar span[data-l]').forEach(s=>{s.textContent=s.datase
 addEventListener('resize',()=>{clearTimeout(window.__fb);window.__fb=setTimeout(fitBars,150)});
 /* ===== 手機版: 樹狀分類 ===== */
 (()=>{
-const TREE=[['can','Am I eligible?',[['about','About this site'],['check','Eligibility check'],['foreign','For foreign residents']]],
+const TREE=[['can','Am I eligible?',[['check','Eligibility check'],['foreign','For foreign residents'],['about','About this site']]],
  ['how','How to apply',[['warn','Apply first, buy later'],['flow','4 steps to apply'],['online','Apply without leaving home'],['county','Find assistive technology centers & suppliers']]],
  ['money','How much is covered?',[['calc','Subsidy calculator'],['all','All assistive devices'],['v3','Smart assistive technology (LTC 3.0)'],['home','Home accessibility modification']]],
  ['learn','Explain it to me',[['dict','Official terms explained'],['history','Knowledge base: LTC 1.0 to 3.0']]],
- ['more','News and official links',[['news','News'],['links','Official links']]]];
+ ['more','News and official links',[['news','News'],['links','Official links'],['contact','Feedback']]]];
 const G={},S2G={},B=document.body,D=document.documentElement,hd=document.querySelector('header'),mq=matchMedia('(max-width:760px)');
 TREE.forEach((t,i)=>{G[t[0]]=i;t[2].forEach(([id])=>{const e=document.getElementById(id),s=e&&e.closest('#main > section.sec[id]');if(s){S2G[s.id]=t[0];s.dataset.g=t[0]}})});
 let cur=null;
@@ -2685,7 +2735,7 @@ function go(scroll){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     if(mode()||to===undefined)return;
     if(!mq.matches){if(g&&to===null){const f=document.getElementById(TREE[G[g]][2][0][0]);if(f)f.scrollIntoView({block:'start'})}return}
-    if(to==='tree'||(!to&&prev)){$('#tree').scrollIntoView({block:'start'});return}
+    if(to==='tree'||(!to&&!g&&prev)){$('#tree').scrollIntoView({block:'start'});return}
     if(!to){scrollTo({top:0});return}
     const el=document.getElementById(to);if(el)el.scrollIntoView({block:'start'});
   }));
@@ -2699,6 +2749,14 @@ new MutationObserver(pad).observe(B,{attributes:true,attributeFilter:['data-mode
 addEventListener('scroll',()=>{if(!cur||!mq.matches)return;const lim=innerHeight*.4;let on=null;const as=$$('#treeChipsIn a');as.forEach(a=>{const el=document.getElementById(a.getAttribute('href').slice(1));if(el&&el.getClientRects().length&&el.getBoundingClientRect().top<lim)on=a});as.forEach(a=>a.classList.toggle('on',a===on))},{passive:true});
 if(!location.hash&&!$('#shareBar').hidden)history.replaceState(null,'','#calc');
 go(false);if(location.hash)setTimeout(()=>go(true),350);
+
+/* 第二輪審查: 狀況入口、手機往下捲時收起上方工具列、步驟小標 */
+{const home=document.createComment('about-home'),ab=$('#about');ab.before(home);const place=()=>{if(mq.matches)$('#foreign').after(ab);else home.after(ab)};place();mq.addEventListener('change',place)}
+$$('.sit a[data-mode]').forEach(a=>a.addEventListener('click',()=>setMode(a.dataset.mode)));
+$$('.sh .k').forEach(k=>{if(/^(第.步|Step \d)$/.test(k.textContent.trim()))k.classList.add('k-step')});
+{let lastY=scrollY;addEventListener('scroll',()=>{const y=scrollY,on=mq.matches&&cur&&!mode()&&!document.querySelector('.pop:not([hidden])');
+  if(!on||y<160||y<lastY-6)B.classList.remove('hd-hide');else if(y>lastY+6)B.classList.add('hd-hide');
+  if(Math.abs(y-lastY)>6)lastY=y},{passive:true})}
 })();
 
 }

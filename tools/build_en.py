@@ -253,6 +253,7 @@ h = h.replace('</style>', EN_CSS + '</style>', 1)
 SW = '<a class="tb langsw" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>'
 assert SW in h
 h = h.replace(SW, '<a class="tb langsw" href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW" aria-label="切換到中文版">中文</a>')
+h = h.replace('<a class="toc-h" href="en/" hreflang="en" lang="en">English version</a>', '<a class="toc-h" href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">中文版</a>')
 open(os.path.join(ROOT, 'en/index.html'), 'w', encoding='utf8').write(h)
 
 left = [m.group(0) for m in re.finditer(r'[㐀-鿿][^<>"\'`\n]{0,30}', h)]
