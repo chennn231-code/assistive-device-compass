@@ -21,7 +21,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f6f1ea' stroke='%232a2420' stroke-width='2.5'/%3E%3Cpath d='M16 6l4 10-4 10-4-10z' fill='%238b6a4f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="../img/hero-m.webp" type="image/webp" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" href="../img/hero.webp" type="image/webp" media="(min-width:761px)" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&display=swap"></noscript>
 <style>
 /* VOICE: 溫和、可信、不誇大——像一位熟悉制度的社工陪你整理, 不替政府做最終決定
    IDEA: 一本安靜的照顧生活手冊: 照片封面、清楚章節、每頁只講一件事
@@ -937,6 +941,18 @@ body[data-g] .tree-chips a.on{background:var(--gc);color:var(--bg);box-shadow:no
 .toc-tree>li[data-g] .toc-h{color:var(--gc)}
 .toc-tree>li[data-g] .toc-h::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gc);margin-right:10px;flex:none}
 .toc-tree>li[data-g] ul{border-left-color:color-mix(in srgb,var(--gc) 45%,var(--line))}
+/* ===== 流暢度與閱讀 ===== */
+.hero .ph{background-image:url(../img/hero.jpg);background-image:image-set(url(../img/hero.webp) type("image/webp"),url(../img/hero.jpg) type("image/jpeg"))}
+@media(max-width:760px){.hero .ph{background-image:image-set(url(../img/hero-m.webp) type("image/webp"),url(../img/hero.jpg) type("image/jpeg"))}}
+body[data-tree-early=root] #main>section.sec{display:none}
+body[data-tree-early=root] .tree-home{display:block!important}
+@media(max-width:760px){body.tree-on .hero{min-height:0}body.tree-on .hero .wrap{padding-top:120px;padding-bottom:28px}body.tree-on .hero .acts .btn.ghost{display:none}body.tree-on .hero p.sub{margin-bottom:20px}}
+.js .rv{transform:translateY(12px);transition-duration:.45s}
+.tl-d summary{display:flex;align-items:center;min-height:40px;margin-top:4px;list-style:none;cursor:pointer;color:var(--brown);font-weight:700;font-size:15px}
+.tl-d summary::-webkit-details-marker{display:none}
+.tl-d summary::after{content:"＋";margin-left:6px}.tl-d[open] summary::after{content:"－"}
+.tl-d p{margin-top:2px}
+@media(min-width:761px){.tl-d>summary{display:none}.tl .ae{margin-bottom:8px}}
 /* 語音旁邊不顯示文字稿 */
 .say[data-s] .say-x{display:none!important}
 .say-sec:has(.say-x[open]){border-radius:999px}
@@ -956,6 +972,7 @@ h1,h2,h3{letter-spacing:-.01em;line-height:1.2}
 <script>const CEN={"臺北市": "Taipei City", "新北市": "New Taipei City", "桃園市": "Taoyuan City", "臺中市": "Taichung City", "臺南市": "Tainan City", "高雄市": "Kaohsiung City", "基隆市": "Keelung City", "新竹市": "Hsinchu City", "嘉義市": "Chiayi City", "新竹縣": "Hsinchu County", "苗栗縣": "Miaoli County", "彰化縣": "Changhua County", "南投縣": "Nantou County", "雲林縣": "Yunlin County", "嘉義縣": "Chiayi County", "屏東縣": "Pingtung County", "宜蘭縣": "Yilan County", "花蓮縣": "Hualien County", "臺東縣": "Taitung County", "澎湖縣": "Penghu County", "金門縣": "Kinmen County", "連江縣": "Lienchiang County (Matsu)"};const cen=c=>CEN[c]?CEN[c]+' '+c:c;try{var t=localStorage.getItem('th');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
+<script>if(matchMedia('(max-width:760px)').matches){document.body.classList.add('tree-on');if(!location.hash||location.hash=='#top'||location.hash=='#tree')document.body.setAttribute('data-tree-early','root')}</script>
 <a class="skip" href="#check">Skip to eligibility check</a>
 
 <header class="top"><div class="prog" aria-hidden="true"><i id="progBar"></i></div><div class="wrap">
@@ -1002,7 +1019,7 @@ h1,h2,h3{letter-spacing:-.01em;line-height:1.2}
 </div></div>
 
 <section class="hero" id="top">
-  <div class="ph" data-img="hero" role="img" aria-label="A sunlit living room with a wheelchair by the window"></div>
+  <div class="ph" role="img" aria-label="A sunlit living room with a wheelchair by the window"></div>
   <div class="wrap">
     <p class="kick">LTC 3.0 · Disability devices · Medical devices</p>
     <h1>Assistive Device Subsidy Compass</h1>
@@ -1024,7 +1041,7 @@ h1,h2,h3{letter-spacing:-.01em;line-height:1.2}
 <nav class="tree-home thide" id="tree" aria-labelledby="treeT"><div class="wrap">
   <h2 id="treeT">What would you like to know?</h2>
   <p class="th-p">Tap a topic to see only that part</p>
-  <ul class="tree-list" id="treeList"></ul>
+  <ul class="tree-list" id="treeList"><li class="br" data-g="can"><a class="br-h" href="#g-can"><b>Am I eligible?</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#about">About this site</a></li><li><a href="#check">Eligibility check</a></li><li><a href="#foreign">For foreign residents</a></li></ul></li><li class="br" data-g="how"><a class="br-h" href="#g-how"><b>How to apply</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#warn">Apply first, buy later</a></li><li><a href="#flow">4 steps to apply</a></li><li><a href="#online">Apply without leaving home</a></li><li><a href="#county">Find assistive technology centers & suppliers</a></li></ul></li><li class="br" data-g="money"><a class="br-h" href="#g-money"><b>How much is covered?</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#calc">Subsidy calculator</a></li><li><a href="#all">All assistive devices</a></li><li><a href="#v3">Smart assistive technology (LTC 3.0)</a></li><li><a href="#home">Home accessibility modification</a></li></ul></li><li class="br" data-g="learn"><a class="br-h" href="#g-learn"><b>Explain it to me</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#dict">Official terms explained</a></li><li><a href="#history">Knowledge base: LTC 1.0 to 3.0</a></li></ul></li><li class="br" data-g="more"><a class="br-h" href="#g-more"><b>News and official links</b><span class="go" aria-hidden="true">›</span></a><ul class="lv"><li><a href="#news">News</a></li><li><a href="#links">Official links</a></li></ul></li></ul>
 </div></nav>
 <div class="tree-bar thide" id="treeBar"><div class="wrap"><a class="tb-back" href="#tree">‹ All topics</a><b class="tb-t" id="treeT2"></b></div></div>
 <nav class="tree-chips thide" id="treeChips" aria-label="In this topic"><div class="wrap" id="treeChipsIn"></div></nav>
@@ -1500,7 +1517,7 @@ h1,h2,h3{letter-spacing:-.01em;line-height:1.2}
   </details>
   <div id="ctrPane">
     <div class="centers" id="centers" aria-live="polite"></div>
-    <p class="note" style="margin-top:16px">Source: SFAA Assistive Technology Resource Portal <a href="https://newrepat.sfaa.gov.tw/home/repat-center/detail/2c90e4c76835461601684a17bd260fe1" rel="noopener">“National List of Assistive Technology Centers” </a>(2026 年 3 月 20 日版）, 新竹縣北區、花蓮縣依該中心官網（2026 年 11 月 30 日查核） 電話、地址、據點與服務時間可能調整, <strong>Please call before you go</strong></p>
+    <p class="note" style="margin-top:16px">Source: SFAA Assistive Technology Resource Portal <a href="https://newrepat.sfaa.gov.tw/home/repat-center/detail/2c90e4c76835461601684a17bd260fe1" rel="noopener">“National List of Assistive Technology Centers” </a>(March 20, 2026 edition); Hsinchu County North Center and Hualien County from their websites (checked November 30, 2026). Details may change; <strong>Please call before you go</strong></p>
   </div>
   <div id="shopPane" hidden>
     <div id="shops" aria-live="polite"></div>
@@ -1732,7 +1749,8 @@ $$('#thRow [data-th]').forEach(b=>b.addEventListener('click',()=>setTh(b.dataset
 {const z=load('fz');setZ(['1','1.15','1.3'].includes(z)?z:'1');setC(load('hc')==='1');setTh(load('th')||'auto');}
 
 /* 圖片延遲載入 */
-const loadImg=el=>{const src='../img/'+el.dataset.img+'.jpg',im=new Image();im.onload=()=>{el.style.backgroundImage=`url(${src})`};im.src=src};
+const IMGSET=!!(window.CSS&&CSS.supports&&CSS.supports('background-image','image-set(url(a.webp) type("image/webp"))'));
+const loadImg=el=>{const src='../img/'+el.dataset.img;el.style.backgroundImage=IMGSET?`image-set(url(${src}.webp) type("image/webp"),url(${src}.jpg) type("image/jpeg"))`:`url(${src}.jpg)`};
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);loadImg(e.target)}}),{rootMargin:'400px'});$$('.ph[data-img]').forEach(el=>io.observe(el))}else $$('.ph[data-img]').forEach(loadImg);
 
 const NEWS=[
@@ -2495,7 +2513,8 @@ const TL=[
  ['2026','January 1, 2026','x3','LTC 3.0','Dementia: no age limit','People under 50 with dementia and disability can now use LTC, including devices and home accessibility','Families affected by young-onset dementia can now use LTC','MOHW press release','https://mohw.gov.tw/cp-2704-82811-1.html'],
  ['2026','July 1, 2026','x3','LTC 3.0','Full-rental smart assistive technology launched','Group 1 stays NT$40,000 per 3 years; new Group 2 is NT$60,000 (up to NT$20,000 home accessibility) — choose one. Home items were revised; 17 smart devices approved first','Rent devices and swap them as needs change','MOHW press release','https://www.mohw.gov.tw/cp-16-87062-1.html']
 ];
-$('#tl').innerHTML=TL.map(([y,r,x,era,t,d,ae,sn,su])=>`<li class="${x}"><div class="tl-h"><span class="tl-y">${y}</span><span class="tl-r">${r}</span><span class="tl-era">${era}</span></div><h3>${t}</h3><p>${d}</p><p class="ae"><b>What changed for the public: </b>${ae}</p><a class="src" href="${su}" rel="noopener">Source: ${sn}</a></li>`).join('');
+$('#tl').innerHTML=TL.map(([y,r,x,era,t,d,ae,sn,su])=>`<li class="${x}"><div class="tl-h"><span class="tl-y">${y}</span><span class="tl-r">${r}</span><span class="tl-era">${era}</span></div><h3>${t}</h3><p class="ae"><b>What changed for the public: </b>${ae}</p><details class="tl-d"><summary>Read more</summary><p>${d}</p><a class="src" href="${su}" rel="noopener">Source: ${sn}</a></details></li>`).join('');
+if(!matchMedia('(max-width:760px)').matches)$$('#tl details').forEach(d=>d.open=true);
 const USE=[[2018,20841],[2019,52270],[2020,43960],[2021,80013],[2022,110081],[2023,128330],[2024,138600]];
 $('#useBars').innerHTML=USE.map(([y,v])=>`<div class="ub"><b>${Math.round(v/1000)}k </b><i style="height: ${Math.round(v/138600*150)}px"></i><span>${y}</span></div>`).join('');
 const KB=[
@@ -2639,12 +2658,11 @@ const TREE=[['can','Am I eligible?',[['about','About this site'],['check','Eligi
  ['more','News and official links',[['news','News'],['links','Official links']]]];
 const G={},S2G={},B=document.body,D=document.documentElement,hd=document.querySelector('header'),mq=matchMedia('(max-width:760px)');
 TREE.forEach((t,i)=>{G[t[0]]=i;t[2].forEach(([id])=>{const e=document.getElementById(id),s=e&&e.closest('#main > section.sec[id]');if(s){S2G[s.id]=t[0];s.dataset.g=t[0]}})});
-$('#treeList').innerHTML=TREE.map(([k,t,kids])=>`<li class="br" data-g="${k}"><a class="br-h" href="#g-${k}"><b>${esc(t)}</b><span class="go" aria-hidden="true">›</span></a><ul class="lv">${kids.map(([id,l])=>`<li><a href="#${id}">${esc(l)}</a></li>`).join('')}</ul></li>`).join('');
 let cur=null;
 const mode=()=>B.hasAttribute('data-mode');
 const pad=()=>{const b=$('#treeBar');if(mq.matches&&cur&&!mode()){b.style.top=hd.offsetHeight+'px';D.style.scrollPaddingTop=(hd.offsetHeight+b.offsetHeight+8)+'px'}else D.style.scrollPaddingTop=''};
 function apply(g){
-  cur=g;B.classList.add('tree-on');if(g)B.dataset.g=g;else B.removeAttribute('data-g');
+  cur=g;B.classList.add('tree-on');B.removeAttribute('data-tree-early');if(g)B.dataset.g=g;else B.removeAttribute('data-g');
   $$('#main > section.sec[id]').forEach(s=>s.classList.toggle('thide',!g||S2G[s.id]!==g));
   ['#top','#viewSw','#tree'].forEach(q=>{const e=$(q);if(e)e.classList.toggle('thide',!!g)});
   ['#treeBar','#treeChips','#treeEnd'].forEach(q=>$(q).classList.toggle('thide',!g));
