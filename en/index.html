@@ -863,6 +863,28 @@ body:has(.pop:not([hidden])) .callbar{display:none}
  .callbar a,.callbar button{min-height:54px;border:1px solid var(--line);border-radius:16px;font-size:16px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
  .callbar a.primary{border-color:var(--ink)}
 }
+/* ===== 美化第二輪: 語音列、最新公告、先別急著買 ===== */
+@media(max-width:560px){
+ .say-sec{padding:8px 10px;border-radius:18px}
+ .say[data-s]{grid-template-columns:44px repeat(3,minmax(0,1fr));gap:6px 8px}
+ .say[data-s] .say-l{grid-column:1;grid-row:1;justify-content:center;width:44px;height:44px;margin:0;border-radius:50%;background:var(--soft);font-size:0;gap:0}
+ .alert .say[data-s] .say-l{background:rgba(255,255,255,.16)}
+ .say[data-s] .say-l svg{width:22px;height:22px}
+ .say[data-s] .say-sp{display:none}
+ .say[data-s] .ls-p{grid-row:1;grid-column:auto;font-size:15px}
+ .say[data-s] .say-x{grid-column:2/-1;grid-row:2;justify-self:start;font-size:14px}
+ .say[data-s] .say-x summary{min-height:30px;font-weight:500}
+ .say[data-s] .say-x[open]{grid-column:1/-1;grid-row:2}
+}
+@media(max-width:600px){
+ .notice .ctl{gap:2px}
+ .notice .ctl button{min-width:40px;min-height:40px;font-size:17px;color:var(--mute)}
+ .notice #nPause{font-size:14px;padding:0 12px;border:1px solid var(--line);border-radius:999px;min-height:34px;margin-left:4px}
+ .notice .msg{font-size:15px}
+ .alert{position:relative;border-radius:24px;padding:30px 22px 26px}
+ .alert .stamp{position:absolute;top:-16px;right:14px;width:84px;font-size:16px;border-width:2.5px;background:var(--red);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+ .alert h2{padding-right:82px}
+}
 @media(max-width:560px){.brand .bn{display:none}.ls-btns{grid-template-columns:1fr 1fr}}
 /* EN layout: more air, shorter lines */
 :root{--h1:clamp(36px,5.6vw,60px);--h2:clamp(25px,2.7vw,31px);--h3:19px}
