@@ -996,11 +996,27 @@ html{scroll-padding-top:72px}
 .say[data-s] .say-x{display:none!important}
 .say-sec:has(.say-x[open]){border-radius:999px}
 @media(max-width:560px){.say-sec:has(.say-x[open]){border-radius:18px}}
+/* ===== 精修：載入時版面不跳動、觸控目標 44px、平板子選單換行 ===== */
+body[data-tree-early=root].tree-on:not([data-mode]) .tree-home.thide{display:block!important}
+@media(max-width:600px){.notice .msg{min-height:max(44px,calc(2em * 1.45))}}
+body[data-tree-early=deep] #main,body[data-tree-early=deep] footer{visibility:hidden}
+@media(min-width:601px) and (max-width:1024px){.subnav{flex-wrap:wrap;overflow:visible;padding-bottom:0}}
+@media(pointer:coarse) and (min-width:601px){.notice .msg{padding-block:8px}}
+@media(pointer:coarse){
+ .brand{min-height:44px;min-width:44px}
+ .it summary,.ctr details.sub summary,.modebar .btn,.say button,.doc-l label,.tl-d summary,.say-sp select,.say[data-s] .say-sp select,#flowList .say[data-s] .ls-p,.ls-p{min-height:44px}
+ .notice .ctl button{min-width:44px;min-height:44px}
+ .news .src,.tl .src{display:inline-flex;align-items:center;min-height:44px}
+ .ft-d>summary{display:flex;align-items:center;min-height:44px}
+ .hero .new-link{padding-block:8px}
+ .hf-act>a{display:inline-flex;align-items:center;min-height:44px}
+ .link-btn{min-height:44px}
+}
 </style>
 <script>try{var t=localStorage.getItem('th');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
-<script>if(matchMedia('(max-width:760px)').matches){document.body.classList.add('tree-on');if(!location.hash||location.hash=='#top'||location.hash=='#tree')document.body.setAttribute('data-tree-early','root')}</script>
+<script>if(matchMedia('(max-width:760px)').matches){document.body.classList.add('tree-on');if(!location.hash||location.hash=='#top'||location.hash=='#tree')document.body.setAttribute('data-tree-early','root');else{document.body.setAttribute('data-tree-early','deep');setTimeout(function(){if(document.body.getAttribute('data-tree-early')=='deep')document.body.removeAttribute('data-tree-early')},3000)}}</script>
 <a class="skip" href="#check">跳到資格快篩</a>
 
 <header class="top"><div class="prog" aria-hidden="true"><i id="progBar"></i></div><div class="wrap">
@@ -1043,7 +1059,7 @@ html{scroll-padding-top:72px}
 <div id="main" role="main">
 <div class="notice" role="region" aria-label="最新公告"><div class="wrap">
   <span class="lb">最新公告</span>
-  <a class="msg" id="msg" href="#news"></a>
+  <a class="msg" id="msg" href="#news">看最新消息</a>
   <div class="ctl"><button class="pv" id="nPrev" aria-label="上一則">‹</button><button id="nNext" aria-label="下一則">›</button><button id="nPause" aria-pressed="false">暫停</button></div>
 </div></div>
 

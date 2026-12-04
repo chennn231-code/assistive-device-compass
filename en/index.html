@@ -998,6 +998,22 @@ html{scroll-padding-top:72px}
 .say[data-s] .say-x{display:none!important}
 .say-sec:has(.say-x[open]){border-radius:999px}
 @media(max-width:560px){.say-sec:has(.say-x[open]){border-radius:18px}}
+/* ===== 精修: 載入時版面不跳動、觸控目標 44px, 平板子選單換行 ===== */
+body[data-tree-early=root].tree-on:not([data-mode]) .tree-home.thide{display:block!important}
+@media(max-width:600px){.notice .msg{min-height:max(44px,calc(2em * 1.45))}}
+body[data-tree-early=deep] #main,body[data-tree-early=deep] footer{visibility:hidden}
+@media(min-width:601px) and (max-width:1024px){.subnav{flex-wrap:wrap;overflow:visible;padding-bottom:0}}
+@media(pointer:coarse) and (min-width:601px){.notice .msg{padding-block:8px}}
+@media(pointer:coarse){
+ .brand{min-height:44px;min-width:44px}
+ .it summary,.ctr details.sub summary,.modebar .btn,.say button,.doc-l label,.tl-d summary,.say-sp select,.say[data-s] .say-sp select,#flowList .say[data-s] .ls-p,.ls-p{min-height:44px}
+ .notice .ctl button{min-width:44px;min-height:44px}
+ .news .src,.tl .src{display:inline-flex;align-items:center;min-height:44px}
+ .ft-d>summary{display:flex;align-items:center;min-height:44px}
+ .hero .new-link{padding-block:8px}
+ .hf-act>a{display:inline-flex;align-items:center;min-height:44px}
+ .link-btn{min-height:44px}
+}
 @media(max-width:560px){.brand .bn{display:none}.ls-btns{grid-template-columns:1fr 1fr}}
 /* EN layout: more air, shorter lines */
 :root{--h1:clamp(36px,5.6vw,60px);--h2:clamp(25px,2.7vw,31px);--h3:19px}
@@ -1013,7 +1029,7 @@ h1,h2,h3{letter-spacing:-.01em;line-height:1.2}
 <script>const CEN={"臺北市": "Taipei City", "新北市": "New Taipei City", "桃園市": "Taoyuan City", "臺中市": "Taichung City", "臺南市": "Tainan City", "高雄市": "Kaohsiung City", "基隆市": "Keelung City", "新竹市": "Hsinchu City", "嘉義市": "Chiayi City", "新竹縣": "Hsinchu County", "苗栗縣": "Miaoli County", "彰化縣": "Changhua County", "南投縣": "Nantou County", "雲林縣": "Yunlin County", "嘉義縣": "Chiayi County", "屏東縣": "Pingtung County", "宜蘭縣": "Yilan County", "花蓮縣": "Hualien County", "臺東縣": "Taitung County", "澎湖縣": "Penghu County", "金門縣": "Kinmen County", "連江縣": "Lienchiang County (Matsu)"};const cen=c=>CEN[c]?CEN[c]+' '+c:c;try{var t=localStorage.getItem('th');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
-<script>if(matchMedia('(max-width:760px)').matches){document.body.classList.add('tree-on');if(!location.hash||location.hash=='#top'||location.hash=='#tree')document.body.setAttribute('data-tree-early','root')}</script>
+<script>if(matchMedia('(max-width:760px)').matches){document.body.classList.add('tree-on');if(!location.hash||location.hash=='#top'||location.hash=='#tree')document.body.setAttribute('data-tree-early','root');else{document.body.setAttribute('data-tree-early','deep');setTimeout(function(){if(document.body.getAttribute('data-tree-early')=='deep')document.body.removeAttribute('data-tree-early')},3000)}}</script>
 <a class="skip" href="#check">Skip to eligibility check</a>
 
 <header class="top"><div class="prog" aria-hidden="true"><i id="progBar"></i></div><div class="wrap">
@@ -1056,7 +1072,7 @@ h1,h2,h3{letter-spacing:-.01em;line-height:1.2}
 <div id="main" role="main">
 <div class="notice" role="region" aria-label="Latest notices"><div class="wrap">
   <span class="lb">Latest notices</span>
-  <a class="msg" id="msg" href="#news"></a>
+  <a class="msg" id="msg" href="#news">See the latest news</a>
   <div class="ctl"><button class="pv" id="nPrev" aria-label="Previous">‹</button><button id="nNext" aria-label="Next">›</button><button id="nPause" aria-pressed="false">Pause</button></div>
 </div></div>
 
@@ -2020,7 +2036,7 @@ function find(reset){
   const res=its.length?ALL.filter(o=>(!s||o.s===s)&&(!g||o.g===g)&&(lit.includes(o)||itn.some(x=>o.hay.includes(x)))):lit;
   const terms=[...new Set(words.concat(...words.map(w=>SYN[w]||[]),it))].map(esc).sort((a,b)=>b.length-a.length);
   $('#qHint').innerHTML=its.length?`<p class="q-hint">For “${esc(raw)}”, ${its.map(x=>x[1]).join(', ')}, take a look at: <b>${it.slice(0,6).map(esc).join(', ')}</b>. Let an assessor confirm what is suitable</p>`:'';
-  $('#cnt').textContent=res.length?`Found ${res.length} ${raw?`“${raw}” — related `:''} devices`:'';
+  $('#cnt').textContent=res.length?`Found ${res.length} device${res.length===1?'':'s'}${raw?` matching “${raw}”`:''}`:'';
   if(!res.length){$('#items').innerHTML=`<div class="empty" style="grid-column:1/-1">Nothing found for “${esc(raw)}“. Try “bathing”, “walking” or “breathing”, or call 1966</div>`;$('#more').hidden=true;return}
   $('#items').innerHTML=res.slice(0,shown).map(o=>card(o,inc,terms)).join('');
   $('#more').hidden=res.length<=shown;$('#more').textContent=`Show ${Math.min(12,res.length-shown)} more (${res.length-shown} remaining)`;

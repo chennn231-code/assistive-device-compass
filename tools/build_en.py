@@ -56,6 +56,8 @@ PRE = [
      "'June 3 is the day the Long-term Care Services Act was promulgated. In November 2026 the MOHW announced that this day will be Taiwan Long-term Care Day every year'"),
     ("h:'65 歲以上、55 歲以上的原住民、醫師診斷有失智症，或醫院說符合「急性後期整合照護」'",
      "h:'Aged 65 or older, Indigenous persons aged 55 or older, diagnosed with dementia by a physician, or the hospital says they qualify for Post-Acute Care (PAC)'"),
+    ("`找到 ${res.length} 項${raw?`「${raw}」相關的`:''}輔具`",
+     "`Found ${res.length} device${res.length===1?'':'s'}${raw?` matching “${raw}”`:''}`"),
     ("'3 年總數 '", "'3-year total '"),
     ("' 3 年總數'", "' the 3-year total'"),
     ("其中 ${fmt(over)} 超過", "Of this, ${fmt(over)} exceeds "),
