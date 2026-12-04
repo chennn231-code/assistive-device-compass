@@ -1068,7 +1068,7 @@ h1,h2,h3{letter-spacing:-.01em;line-height:1.2}
     <p class="sub"><span class="nb">Scattered subsidy rules, organized into one clear path —</span><span class="nb">helping you know who to ask and what to prepare next</span></p>
     <div class="acts"><a class="btn" href="#check">Check eligibility </a><a class="btn ghost" href="#all">Browse all devices </a><a class="btn ghost" href="#home">Home accessibility</a></div>
     <a class="new-link" href="#v3">New | How to rent smart assistive technology under LTC 3.0 →</a>
-    <p class="stamp-date">Information current as of <span class="dateTxt">November 30, 2026</span></p>
+    <p class="stamp-date">Information current as of <span class="dateTxt">December 4, 2026</span></p>
   </div>
 </section>
 
@@ -1567,7 +1567,7 @@ h1,h2,h3{letter-spacing:-.01em;line-height:1.2}
   </details>
   <div id="ctrPane">
     <div class="centers" id="centers" aria-live="polite"></div>
-    <p class="note" style="margin-top:16px">Source: SFAA Assistive Technology Resource Portal <a href="https://newrepat.sfaa.gov.tw/home/repat-center/detail/2c90e4c76835461601684a17bd260fe1" rel="noopener">“National List of Assistive Technology Centers” </a>(March 20, 2026 edition); Hsinchu County North Center and Hualien County from their websites (checked November 30, 2026). Details may change; <strong>Please call before you go</strong></p>
+    <p class="note" style="margin-top:16px">Source: SFAA Assistive Technology Resource Portal <a href="https://newrepat.sfaa.gov.tw/home/repat-center/detail/2c90e4c76835461601684a17bd260fe1" rel="noopener">“National List of Assistive Technology Centers” </a>(March 20, 2026 edition); Hsinchu County North Center and Hualien County from their websites (checked November 30, 2026); Yilan County Xibei Center from its website (checked December 4, 2026). Details may change; <strong>Please call before you go</strong></p>
   </div>
   <div id="shopPane" hidden>
     <div id="shops" aria-live="polite"></div>
@@ -1727,7 +1727,7 @@ h1,h2,h3{letter-spacing:-.01em;line-height:1.2}
     <li>All audio on this site is AI-generated, not recorded by a person<details class="ft-d"><summary>Voice technology and licenses</summary><p>All audio is AI-generated, using one gentle AI-designed female voice for all three languages (not a real person): Mandarin uses Breeze TTS 2 (Hugging Face: BreezeBlue/Breeze-TTS-2, research and non-commercial use), with your device’s built-in voice for sections not yet done; Taiwanese uses Taigi CosyVoice3 (Hugging Face: leon80148/taigi-cosyvoice3-voice-clone, research trial model); Hakka uses the Taiwanese Hakka Text-to-Speech System (Hung-Shin Lee, Li-Wei Chen and the National United University Smart Hakka Lab; Sixian accent). Taiwanese and Hakka are being checked by native speakers</p></details></li>
     <li>Organizations are named only as service locations, from government data — no endorsement implied</li>
   </ul>
-  <p class="small">Sources: LTC Benefit Regulations Schedules 4 and 4-1 (effective July 1, 2026); Disability Assistive Device Subsidy Regulations schedule (effective January 1, 2023); Medical Rehabilitation and Medical Assistive Device Subsidy Regulations schedule (effective January 1, 2022); MOHW and local announcements. Updated: <span class="dateTxt">November 30, 2026</span>. Photos are illustrative only</p>
+  <p class="small">Sources: LTC Benefit Regulations Schedules 4 and 4-1 (effective July 1, 2026); Disability Assistive Device Subsidy Regulations schedule (effective January 1, 2023); Medical Rehabilitation and Medical Assistive Device Subsidy Regulations schedule (effective January 1, 2022); MOHW and local announcements. Updated: <span class="dateTxt">December 4, 2026</span>. Photos are illustrative only</p>
 </div></footer>
 
 <nav class="callbar" aria-label="Quick tools">
@@ -1804,6 +1804,7 @@ const loadImg=el=>{const src='../img/'+el.dataset.img;el.style.backgroundImage=I
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);loadImg(e.target)}}),{rootMargin:'400px'});$$('.ph[data-img]').forEach(el=>io.observe(el))}else $$('.ph[data-img]').forEach(loadImg);
 
 const NEWS=[
+ {d:'2026-12-03',t:'Community care',h:'5,302 community care stations nationwide for older adults nearby',s:'MOHW honored the 12th Community Golden Point Awards. Stations offer home visits, phone check-ins and meal delivery, with expanded services for older adults living alone. Call 1966 or your district office',src:'Ministry of Health and Welfare',u:'https://www.mohw.gov.tw/cp-16-88684-1.html'},
  {d:'2026-11-25',t:'Caregiver support',h:'Nearly 200 caregiver support centers — help when you’re exhausted',s:'The MOHW urged caregivers to take breaks and use home care, day care and respite. About 400 caregiver specialists nationwide; call 1966',src:'Ministry of Health and Welfare',u:'https://www.mohw.gov.tw/cp-16-88585-1.html'},
  {d:'2026-11-23',t:'Announcement',h:'MOHW designates June 3 as “Taiwan Long-term Care Day”',s:'June 3 is the day the Long-term Care Services Act was promulgated. Related events will be held from next year to recognize frontline LTC workers',src:'Ministry of Health and Welfare',u:'https://www.mohw.gov.tw/cp-16-88569-1.html'},
  {d:'2026-07-01',t:'New policy',h:'LTC 3.0 smart technology rental launches: NT$60,000 per 3 years',s:'New Group 2 for smart technology replaces the NT$40,000 option if chosen, with up to NT$20,000 for home accessibility. 17 products approved first',src:'Ministry of Health and Welfare',u:'https://www.mohw.gov.tw/cp-16-87062-1.html'},
@@ -2054,7 +2055,7 @@ function rent(){
 ['rent','mod'].forEach(id=>$('#'+id).addEventListener('input',rent));$('#inc3').addEventListener('change',rent);$('#remote').addEventListener('change',rent);
 
 /* 縣市 */
-/* 資料來源: 衛福部社家署輔具資源入口網“中央及縣市輔具中心連絡資訊”2026-03-20 版; 新竹縣北區依該中心官網（2026-06 遷回同心樓）; 花蓮縣依該中心官網（2026-11-30 查核, 北區地址中美路、光復據點暫停至 12/25) */
+/* 資料來源: 衛福部社家署輔具資源入口網“中央及縣市輔具中心連絡資訊”2026-03-20 版; 新竹縣北區依該中心官網（2026-06 遷回同心樓）; 花蓮縣依該中心官網（2026-11-30 查核, 北區地址中美路、光復據點暫停至 12/25); 宜蘭縣溪北依該中心官網（2026-12-04 查核, 壯圍據點改海天醫院、新增壯圍衛生所便利站） */
 /* 欄位 n 名稱 t 電話 a 地址 s 服務區域 p 服務據點 c 便利站 w 官網 */
 const CTR_SRC='https://newrepat.sfaa.gov.tw/home/repat-center/detail/2c90e4c76835461601684a17bd260fe1';
 const CENTERS={
@@ -2114,7 +2115,7 @@ const CENTERS={
   {n:'屏東縣屏中區輔具資源中心',t:'08-789-9599',a:'屏東縣潮州鎮光春路 292 號',s:'新園、崁頂、東港、南州、林邊、內埔、竹田、萬巒、潮州、新埤、佳冬、枋寮、枋山、泰武、來義、春日、獅子、牡丹、車城、恆春、滿州、琉球',p:['來義據點','春日據點','獅子據點（獅子日間照顧服務中心）','牡丹據點（牡丹鄉日照 2 樓）','滿州據點','恆春據點（屏南工作站）','內埔據點','東港據點（東港安泰醫院復健大樓）','新園據點','枋寮據點'],c:['泰武便利站（平和衛生室）','琉球便利站（琉球鄉衛生所）','新埤便利站','枋山便利站（楓港社區關懷據點）','南州便利站','林邊便利站','竹田便利站','車城便利站（車城鄉老人會）']},
   {n:'屏東縣屏中區輔具資源中心（屏南工作站）',t:'08-888-3741',a:'屏東縣恆春鎮文化路 33 號 2 樓',s:'恆春、車城、滿州、牡丹'}],
  '宜蘭縣':[
-  {n:'宜蘭縣溪北輔具資源中心',t:'03-932-0920',a:'宜蘭縣宜蘭市聖後街 141 號 1 樓',s:'頭城、礁溪、員山、壯圍、宜蘭、大同',p:['壯圍據點（衛生所）','頭城據點（衛生所）','員山據點（衛生所）','礁溪據點（衛生所）'],c:['和樂居居家護理所','家宜居家護理所','大同鄉衛生所','大溪聖母診所'],w:'http://www.yilanatrc.com.tw/'},
+  {n:'宜蘭縣溪北輔具資源中心',t:'03-932-0920',a:'宜蘭縣宜蘭市聖後街 141 號 1 樓',s:'頭城、礁溪、員山、壯圍、宜蘭、大同',p:['壯圍據點（海天醫院）','頭城據點（衛生所）','員山據點（衛生所）','礁溪據點（衛生所）'],c:['壯圍衛生所','和樂居居家護理所','家宜居家護理所','大同鄉衛生所','大溪聖母診所'],w:'http://www.yilanatrc.com.tw/'},
   {n:'宜蘭縣溪南輔具資源中心',t:'03-954-4106 分機 8114',a:'宜蘭縣羅東鎮中正南路 160 號 G 棟 1 樓',s:'羅東、五結、三星、冬山、蘇澳、南澳',p:['三星衛生所據點','南澳醫療復健中心據點','冬山衛生所據點','五結衛生所據點','蘇澳衛生所據點'],w:'https://www.smh.org.tw/?aid=98&pid=123'}],
  '花蓮縣':[
   {n:'花蓮縣輔具資源中心',t:'03-822-5365',a:'花蓮縣花蓮市中美路 111-2 號',s:'秀林、新城、花蓮、吉安、壽豐、鳳林部分里、萬榮部分村、豐濱部分村',p:['吉安據點（永安活動中心）','新城據點（國軍花蓮總醫院復健科）'],w:'https://hlatrc.hl.gov.tw/'},
@@ -2771,3 +2772,4 @@ cap(document.body);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n
 </script>
 </body>
 </html>
+
