@@ -16,7 +16,8 @@ for(const pg of ['index.html','en/index.html']){
  // calc
  await p.selectOption('#calcCity',{index:1});await p.selectOption('#item',{index:1});await p.fill('#price','5000');await p.waitForTimeout(150);
  const big=await p.locator('#bigNum').innerText();ok(L+'calc estimate',big!=='—'&&/\d/.test(big),big);
- // search
+ // search（在「更多主題」裡，先從目錄打開）
+ await p.click('#tocBtn');await p.click('#tocPop a[href="#all"]');await p.waitForTimeout(400);ok(L+'topic opens from menu',await p.evaluate(()=>document.getElementById('all').closest('details').open));
  await p.fill('#q',pg.startsWith('en')?'wheelchair':'輪椅');await p.waitForTimeout(300);
  const hint=await p.evaluate(()=>{const e=[...document.querySelectorAll('#all *')].find(x=>/找到|Found|result/i.test(x.textContent)&&x.children.length===0);return e?e.textContent:''});
  const nres=await p.evaluate(()=>document.querySelectorAll('#all .it, #all article, #res > *, #list > *').length);ok(L+'search results',nres>0,'n='+nres+' '+hint);
@@ -37,12 +38,12 @@ for(const pg of ['index.html','en/index.html']){
  ok(L+'focus visible (first 25 tabs)',invis.length===0,invis.join('|'));
  ok(L+'no page errors',errs.length===0,errs.join('|'));
  await ctx.close();
- // mobile tree nav
+ // mobile：主線步驟、更多主題
  const m=await b.newContext({viewport:{width:390,height:800},isMobile:true,hasTouch:true,reducedMotion:'reduce'});const mp=await m.newPage();const me=[];mp.on('pageerror',e=>me.push(e.message));
  await mp.goto('http://localhost:8767/'+pg);await mp.waitForTimeout(400);
- await mp.locator('#treeList .br-h').first().tap();await mp.waitForTimeout(300);const t2=await mp.locator('#treeT2').innerText().catch(()=>'' );const visCheck=await mp.evaluate(()=>{const s=document.querySelector('#check');return s&&s.offsetParent!==null});
- ok(L+'mobile tree opens category',t2.length>0&&visCheck,t2);
- await mp.locator('.tb-back').tap();await mp.waitForTimeout(300);ok(L+'mobile back to tree',await mp.evaluate(()=>document.querySelector('#treeList').offsetParent!==null));
+ await mp.locator('.road a[href="#county"]').tap();await mp.waitForTimeout(400);const ct=await mp.evaluate(()=>Math.round(document.getElementById('county').getBoundingClientRect().top));
+ ok(L+'mobile step link scrolls',ct>=0&&ct<200,'top='+ct);
+ await mp.locator('.mt > summary').nth(1).tap();await mp.waitForTimeout(300);ok(L+'mobile topic opens',await mp.evaluate(()=>document.querySelectorAll('.mt')[1].open&&document.getElementById('v3').offsetParent!==null));
  ok(L+'mobile no errors',me.length===0,me.join('|'));await m.close();
 }
 fs.writeFileSync(outf,JSON.stringify(T,null,1));console.log(T);await b.close();srv.close()})();
