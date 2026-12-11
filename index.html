@@ -1092,6 +1092,38 @@ body[data-tree-early=deep] #main,body[data-tree-early=deep] footer{visibility:hi
 @media(max-width:760px){.totop-f{display:none}}
 @media(max-width:560px){.sec-hd{grid-template-columns:1fr}.sec-tg{justify-self:start}}
 @media print{.sec.shut .sec-body{display:block}.sec-tg,.sec-end,.all-row,.totop-f{display:none}}
+
+/* 我的輔具清單 */
+.cart-add{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px}
+.cart-add .note{margin:0;font-weight:700;color:var(--ok)}
+.cart{margin-top:24px;padding:22px clamp(16px,3vw,26px);border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.cart-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.cart-h h3{margin:0 0 4px}#cartClr{white-space:nowrap;flex:none}.cart-h .note{margin:0;max-width:60ch}
+.cart-empty{margin:0;padding:18px;border:1.5px dashed var(--line);border-radius:14px;color:var(--mute);text-align:center}
+.cart-list{display:grid;gap:10px}
+.cr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(150px,auto) minmax(0,1.3fr) auto;gap:8px 14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.cr-n b{display:block;line-height:1.35}.cr-n span{font-size:14px;color:var(--mute)}
+.cr-r select{width:100%}
+.cr-m{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:15px}
+.cr-x{grid-column:1/-1;margin:0;font-size:14px;color:var(--brown);font-weight:700}
+.cs{margin-top:16px;display:grid;gap:12px}
+.cs-t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cs-t div{padding:12px 14px;border-radius:14px;background:var(--soft)}
+.cs-t span{display:block;font-size:14px;color:var(--mute)}
+.cs-t b{display:block;font-size:clamp(20px,3vw,26px);line-height:1.25;font-variant-numeric:tabular-nums}
+.cs-t .me{background:var(--ink);color:var(--bg)}.cs-t .me span{color:inherit;opacity:.8}
+.cs-h{margin:6px 0 0;font-size:18px}
+.cs-q{padding:12px 14px;border:1px solid var(--line);border-radius:14px}
+.cs-qh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.cs-q p{margin:0;font-size:15px}
+.cs .note{margin:0}
+.fx-lead{margin:-4px 0 12px;color:var(--mute)}
+.fx-where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.fx-where>*{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none}
+.fx-where span{font-size:15px;color:var(--mute)}.fx-where em{font-style:normal;font-weight:700;color:var(--brown);margin-top:auto;padding-top:6px}
+a.fx-where,.fx-where a:hover{border-color:var(--brown)}
+@media(max-width:720px){.cr{grid-template-columns:minmax(0,1fr) auto}.cr-r,.cr-m{grid-column:1/-1}.cr .q-del{grid-row:1;grid-column:2}.fx-where{grid-template-columns:1fr}}
+@media(max-width:480px){.cs-t{grid-template-columns:1fr 1fr}.cs-t .me{grid-column:1/-1}}
 </style>
 <script>try{var f=+localStorage.getItem('fz2');if(f>=85&&f<=170)document.documentElement.style.setProperty('--z',(.92*f/100).toFixed(3));var t=localStorage.getItem('th');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
@@ -1287,11 +1319,17 @@ body[data-tree-early=deep] #main,body[data-tree-early=deep] footer{visibility:hi
       <p id="bigSub" style="margin:0"></p>
       <div class="paybars" id="payBars"></div>
       <p class="note dual-note" id="dualNote" hidden></p>
+      <div class="cart-add"><button type="button" class="btn" id="cartAdd">＋ 加入我的輔具清單</button><span class="note" id="cartMsg" aria-live="polite"></span></div>
       <details class="cmp-d"><summary>看計算細節</summary><div class="cmp" id="cmp"></div></details>
       <p class="note" style="margin-top:14px">依全國基準估算，不含縣市加碼　<strong>實際金額以核定通知為準</strong></p>
       <div class="fam-acts"><button type="button" class="btn shareOpen">分享給家人</button><span class="note" style="margin:0">可以選文字摘要或流程圖圖片</span></div>
     </div>
   </div>
+  <div class="cart" id="cart">
+      <div class="cart-h"><div><h3>我的輔具清單</h3><p class="note">在上面選好輔具和報價，按「加入我的輔具清單」，一樣一樣加進來　每一項可以選長照、身障或自費，最下面會幫你加總，也會看額度夠不夠</p></div><button type="button" class="link-btn" id="cartClr" hidden>全部清除</button></div>
+      <div id="cartList" class="cart-list"></div>
+      <div id="cartSum"></div>
+    </div>
   <details class="fold" id="quota"><summary><span class="ft">我的輔具補助還能用多少錢？</span><small>長照的輔具補助是 3 年一筆總數，用一個例子看懂，再算算自己的</small></summary><div class="fold-body">
     <div class="q-intro">
       <p class="q-one">長照的輔具補助<strong>不是每買一樣就補一次</strong>，而是<strong>每 3 年給一筆總數</strong>　買輔具、裝扶手、改浴室，都從這筆裡面扣，扣完就沒有了</p>
@@ -1689,6 +1727,7 @@ body[data-tree-early=deep] #main,body[data-tree-early=deep] footer{visibility:hi
     <ol class="fx-steps">
       <li><b>遇到照顧困難</b>向居住地的縣市政府社會局求助，由社政系統幫忙連結資源</li>
       <li><b>外籍配偶</b>可以考慮申請歸化，拿到身分證後就能依一般規定申請</li>
+      <li><b>短期要用</b>可以先向輔具中心借，看下面「只是短期要用，可以先借」</li>
       <li><b>自己買或租輔具</b>看下面「自己買輔具」的提醒，買得安心</li>
     </ol>
     <div class="fx-act"><a class="btn dark" href="tel:1990"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h8M8 3v2M6 5c0 4 2 7 5 8M10 5c-.5 3-2.5 6-6 8M13 21l4-9 4 9M14.5 18h5"/></svg>撥 1990 多國語言諮詢</a></div>
@@ -1709,7 +1748,23 @@ body[data-tree-early=deep] #main,body[data-tree-early=deep] footer{visibility:hi
     <div><span class="fx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="M9 8h6M12 5v6M9 15h6"/></svg></span><b>看醫生、開診斷證明</b><span>有居留證、住滿 6 個月要加健保；受僱者從受僱日起加保</span><em>健保</em></div>
   </div>
 
-  <h3 class="fx-h"><span>3</span>自己買輔具，記得這 2 件事</h3>
+  <h3 class="fx-h"><span>3</span>只是短期要用，可以先借</h3>
+  <p class="fx-lead">例如受傷、開刀後、來台探親的長輩，暫時需要輪椅、助行器、拐杖或便盆椅</p>
+  <div class="fx-where">
+    <a href="#county"><b>住處附近的輔具中心</b><span>很多中心有二手輔具借用或租借</span><em>找輔具中心 →</em></a>
+    <div><b>還在住院</b><span>先問醫院的出院準備小組或社工</span><em>醫院社工</em></div>
+    <div><b>中心借不到</b><span>向合法的醫療器材行自費租用</span><em>自費租用</em></div>
+  </div>
+  <ol class="fx-steps fx-borrow">
+    <li><b>先打電話問</b><span>問有沒有庫存、<strong>沒有台灣身分證能不能借</strong>、要帶什麼　各縣市規定不同，有的只借給設籍的人，有的也借給實際住在當地的人，例如新竹縣</span></li>
+    <li><b>準備證件</b>帶使用人的居留證或護照，以中心要求為準；找人代辦也要帶代辦人的證件　有些輔具要醫師診斷證明</li>
+    <li><b>準備費用</b>有的中心免費，有的收保證金和月租金；保證金在還輔具時退還</li>
+    <li><b>到中心取件</b>工作人員會說明怎麼用，輪椅、照顧床這類大型輔具多半要自己載回家</li>
+    <li><b>用完歸還</b>一次大多可以借 2 到 6 個月，到期前打電話續借或歸還</li>
+  </ol>
+  <p class="note">整理自臺北市、新北市、桃園市、新竹縣、新竹市、臺南市、高雄市、屏東縣輔具中心的公開借用規定　實際以各中心公告為準</p>
+
+  <h3 class="fx-h"><span>4</span>自己買輔具，記得這 2 件事</h3>
   <div class="fx-buy">
     <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><p><b>看包裝上的許可證字號</b>機械式輪椅、醫療用手杖、助行器、助聽器等是醫療器材，可到<a href="https://www.fda.gov.tw/" rel="noopener">食藥署網站</a>查詢</p></div>
     <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h10L20 8H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><p><b>網路買要找合格賣家</b>只有公告開放的醫療器材能在網路賣，賣家要有藥商許可執照和實體店面</p></div>
@@ -1990,6 +2045,7 @@ function calc(){
   const box=(t,cap,rate,g,pay,on)=>`<div class="card ${on?'best':''}"><strong>${t}</strong><dl><dt>品項上限</dt><dd>${fmt(cap)}</dd><dt>政府負擔</dt><dd>${rate}</dd><dt>約可補助</dt><dd>${fmt(g)}</dd><dt>自己負擔</dt><dd>${fmt(pay)}</dd></dl></div>`;
   $('#cmp').innerHTML=box('長照',it.ltc,it.lf?'全額':Math.round(lr*100)+'%',lg,lpay,best==='l')+(dg==null?'<div class="card"><strong>身障</strong><p class="note" style="margin:8px 0 0">這一項請洽區公所或輔具中心確認金額</p></div>':box('身障',it.dis,it.df?'全額':Math.round(DIS[inc]*100)+'%',dg,dpay,best==='d'));
   payBars(p,[['長照',lg,lpay,best==='l'&&lOk&&dOk,lWhy],['身障',dg,dpay,best==='d'&&lOk&&dOk,dWhy]]);
+  if(typeof cartRender==='function'&&CART)cartRender();
   $('#itemNote').textContent=`用滿 ${it.y} 年才能再申請・${it.ev?'要先評估':'不用先評估'}${typed?'':`　未輸入報價時以 ${fmt(it.p)} 示範`}`;
 }
 /* 試算長條 */
@@ -1997,6 +2053,60 @@ function payBars(p,rows){
   $('#payBars').innerHTML=rows.map(([t,g,pay,on,why])=>{if(why)return `<div class="pb off"><div class="pb-h"><b>${t}</b><span class="note">${why}</span></div></div>`;if(g==null)return `<div class="pb"><div class="pb-h"><b>${t}</b><span class="note">這一項請洽區公所或輔具中心</span></div></div>`;
     const gw=p?Math.round(g/p*100):0;return `<div class="pb${on?' on':''}"><div class="pb-h"><b>${t}</b>${on?'<span class="pb-best">比較划算</span>':''}</div><div class="pb-bar" role="img" aria-label="${t}：政府出 ${fmt(g)}，自己出 ${fmt(pay)}"><span class="pg" style="width:${gw}%" data-l="政府 ${fmt(g)}" data-s="${fmt(g)}">政府 ${fmt(g)}</span><span class="ps" data-l="自己 ${fmt(pay)}" data-s="${fmt(pay)}">自己 ${fmt(pay)}</span></div><div class="pb-leg"><span><i class="dg"></i>政府出 ${fmt(g)}</span><span><i class="ds"></i>自己出 ${fmt(pay)}</span></div></div>`}).join('');requestAnimationFrame(fitBars);setTimeout(fitBars,600);
 }
+
+/* ===== 我的輔具清單：加總、額度、自費 ===== */
+var CART;const CK='cart_v1';
+const cartLoad=()=>{if(CART)return;try{CART=JSON.parse(load(CK)||'[]').filter(x=>items.some(i=>i.c===x.c))}catch(e){CART=[]}};
+const cartSave=()=>save(CK,JSON.stringify(CART));
+const RT={l:'長照',d:'身障',s:'自費'},RTO={l:'用長照補助',d:'用身障補助',s:'自費，不申請補助'};
+function cartOk(it){const qg=document.querySelector('input[name=qg]:checked'),g2=qg&&qg.value==='60000';
+  let lWhy='',dWhy='';
+  if(QUIZ&&(QUIZ.l==='目前看起來不符合'||QUIZ.l==='可能不適用'))lWhy='快篩結果長照不適用';
+  else if(g2&&!['EA01','EB01','EB02','EB03'].includes(it.c))lWhy='選了智慧輔具（6 萬）這項長照不補';
+  if(QUIZ&&QUIZ.d==='目前不適用')dWhy='要有身心障礙證明';
+  if(it.dis==null&&!dWhy)dWhy='這項請問區公所';
+  return {lOk:!lWhy,dOk:!dWhy,lWhy,dWhy}}
+function cartRender(){cartLoad();if(!$('#cartList'))return;
+  const inc=$('#inc2').value,qg=document.querySelector('input[name=qg]:checked'),tot=qg?+qg.value:40000;
+  const known=!!QUOTA,start=QUOTA?Math.max(0,QUOTA.before):tot;
+  let left=start,useL=0,overL=0,nD=0,sumP=0,sumG=0;const seen={};
+  const rows=CART.map((x,i)=>{const it=items.find(t=>t.c===x.c),ok=cartOk(it),p=x.p;
+    if(x.r==='l'&&!ok.lOk)x.r=ok.dOk?'d':'s';if(x.r==='d'&&!ok.dOk)x.r=ok.lOk?'l':'s';
+    let g=0,note='';
+    if(x.r==='l'){const lr=it.lf?1:LTC[inc],base=Math.min(p,it.ltc),inQ=Math.min(base,left);left-=inQ;useL+=inQ;g=Math.round(inQ*lr);
+      if(inQ<base){overL+=base-inQ;note=`長照額度不夠，有 ${fmt(base-inQ)} 要自己付`}else if(p>it.ltc)note=`超過上限的 ${fmt(p-it.ltc)} 自己付，不扣總數`}
+    else if(x.r==='d'){nD++;g=Math.min(p,Math.round(it.dis*(it.df?1:DIS[inc])))}
+    else note='不申請補助，全部自己付';
+    const dup=seen[x.c];seen[x.c]=1;if(dup&&x.r!=='s')note=(note?note+'　':'')+'同一項通常只能補助一次';
+    sumP+=p;sumG+=g;
+    const opt=k=>{const dis=k==='l'?!ok.lOk:k==='d'?!ok.dOk:false;return `<option value="${k}"${x.r===k?' selected':''}${dis?' disabled':''}>${RTO[k]}${dis?'（不適用）':''}</option>`};
+    return `<div class="cr"><div class="cr-n"><b>${esc(it.n)}</b><span>報價 ${fmt(p)}</span></div><label class="cr-r"><span class="sr">${esc(it.n)}要用哪一種</span><select data-i="${i}" aria-label="${esc(it.n)}要用哪一種">${opt('l')+opt('d')+opt('s')}</select></label><div class="cr-m"><span>政府約出 <b>${fmt(g)}</b></span><span>自己約付 <b>${fmt(p-g)}</b></span></div><button type="button" class="q-del" data-del="${i}" aria-label="從清單刪除${esc(it.n)}">×</button>${note?`<p class="cr-x">${note}</p>`:''}</div>`}).join('');
+  cartSave();
+  $('#cartClr').hidden=!CART.length;
+  $('#cartList').innerHTML=CART.length?rows:'<p class="cart-empty">清單還是空的　先在上面選輔具、填報價，再按「加入我的輔具清單」</p>';
+  if(!CART.length){$('#cartSum').innerHTML='';return}
+  const self=sumP-sumG,gw=sumP?Math.round(sumG/sumP*100):0;
+  const lPill=overL?['over','長照額度不夠']:useL&&left<start*.2?['low','長照額度快用完']:['ok',useL?'長照額度夠用':'沒有用到長照額度'];
+  $('#cartSum').innerHTML=`<div class="cs">
+    <div class="cs-t"><div><span>報價加總</span><b>${fmt(sumP)}</b></div><div><span>政府大約補助</span><b>${fmt(sumG)}</b></div><div class="me"><span>自己大約付</span><b>${fmt(self)}</b></div></div>
+    <div class="pb-bar cs-bar" role="img" aria-label="加總：政府出 ${fmt(sumG)}，自己出 ${fmt(self)}"><span class="pg" style="width:${gw}%" data-l="政府 ${fmt(sumG)}" data-s="${fmt(sumG)}">政府 ${fmt(sumG)}</span><span class="ps" data-l="自己 ${fmt(self)}" data-s="${fmt(self)}">自己 ${fmt(self)}</span></div>
+    <h4 class="cs-h">我有沒有額度做這些？</h4>
+    <div class="cs-q"><div class="cs-qh"><b>長照 3 年總數</b><span class="q-pill ${lPill[0]}">${lPill[1]}</span></div>
+      <p>${known?`你填的還剩 ${fmt(start)}`:`還沒在下面「還能用多少錢」填已用的金額，先當作 ${fmt(tot)} 都還沒用`}　這份清單會用掉 <b>${fmt(useL)}</b>，之後還剩 <b>${fmt(Math.max(0,left))}</b>${overL?`<br><strong>超過 ${fmt(overL)}，這部分要自己付</strong>　可以把部分項目改成身障或自費，或先和照管專員討論`:''}</p></div>
+    <div class="cs-q"><div class="cs-qh"><b>身障輔具項數</b><span class="q-pill ${nD>4?'over':'ok'}">${nD>4?'超過 4 項':nD?`已用 ${nD} 項名額`:'沒有用到'}</span></div>
+      <p>每人每 2 年以補助 4 項為原則，醫療輔具也算在內${nD>4?'<br><strong>超過的項目可能不會核准</strong>，請先問區公所或輔具中心':''}</p></div>
+    <p class="note">選「自費」就是不申請補助，可以馬上買，但<strong>先買了之後通常不能再補申請</strong>　依全國基準估算，實際以核定通知為準</p>
+  </div>`;
+  requestAnimationFrame(fitBars);
+}
+$('#cartAdd').addEventListener('click',()=>{cartLoad();if(!CALC)return;
+  const it=items[+$('#item').value],ok=cartOk(it);
+  CART.push({c:it.c,n:it.n,p:CALC.p,r:CALC.best||(ok.lOk?'l':ok.dOk?'d':'s')});cartRender();
+  $('#cartMsg').textContent=`已加入：${it.n}（清單共 ${CART.length} 項輔具）`;clearTimeout(window.cartT);window.cartT=setTimeout(()=>$('#cartMsg').textContent='',4000)});
+$('#cartList').addEventListener('change',e=>{const s=e.target.closest('select[data-i]');if(s){CART[+s.dataset.i].r=s.value;cartRender()}});
+$('#cartList').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){CART.splice(+b.dataset.del,1);cartRender()}});
+$('#cartClr').addEventListener('click',()=>{CART=[];cartRender()});
+cartRender();
 /* 3 年額度 */
 const QK='quota_v2';
 function qRow(n='',v=''){const d=document.createElement('div');d.className='q-row';
@@ -2035,7 +2145,7 @@ function quota(){
     $('#qPay').innerHTML=`這次大約<strong>政府出 ${fmt(gov)}</strong>、自己付 ${fmt(self+over)}`+(over?`<br><strong>其中 ${fmt(over)} 超過${why==='hz'?'居家無障礙 2 萬元上限':' 3 年總數'}，要全部自己付</strong>　請先和個管員或照管專員討論`:'');
   }
   qSave();
-  if($('#item').options.length)calc();
+  if($('#item').options.length)calc();else if(CART)cartRender();
 }
 {let sv=null;try{sv=JSON.parse(load(QK)||'null')}catch(e){}
   if(sv){const r=document.querySelector(`input[name=qg][value="${sv.g}"]`);if(r)r.checked=true;(sv.rows&&sv.rows.length?sv.rows:[['','']]).forEach(([a,b])=>qRow(a,b));$('#qNow').value=sv.now||'';if(LTC[sv.inc])$('#qInc').value=sv.inc;$('#qHz').checked=!!sv.hz;$('#qHzUsed').value=sv.hzu||''}
@@ -2531,6 +2641,7 @@ function packText(){
   if(CALC){L.push('','■ 試算（'+CALC.n+'，'+(CALC.typed?'報價 ':'示範價 ')+fmt(CALC.p)+'）',CALC.lOk?'長照：政府約出 '+fmt(CALC.lg)+'，自己約付 '+fmt(CALC.lpay):'長照：'+CALC.lWhy);
     if(CALC.dOk||CALC.dg==null&&!CALC.dWhy){L.push(CALC.dg==null?'身障：這一項請洽區公所或輔具中心':'身障：政府約出 '+fmt(CALC.dg)+'，自己約付 '+fmt(CALC.dpay));L.push('同一樣輔具在使用年限內，長照和身障不能重複補助')}}
   if(QUOTA)L.push('','■ 長照 3 年輔具補助','還能用 '+fmt(QUOTA.left)+'（總數 '+fmt(QUOTA.tot)+'）');
+  if(typeof CART!=='undefined'&&CART&&CART.length){L.push('','■ 我的輔具清單');CART.forEach(x=>L.push('・'+(items.find(t=>t.c===x.c)||x).n+'　'+fmt(x.p)+'（'+RT[x.r]+'）'));const t=$('#cartSum .cs-t');if(t)L.push(t.innerText.replace(/\n+/g,' ').replace(/(元)\s/g,'$1　'))}
   L.push('','■ '+dc.t+'要準備');dc.g[0][1].forEach(x=>L.push('・'+x.replace(/<[^>]+>/g,'')));
   L.push('','■ 可以找誰');
   L.push('長照申請：撥 1966（前 5 分鐘免費）');

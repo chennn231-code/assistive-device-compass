@@ -1094,6 +1094,38 @@ body[data-tree-early=deep] #main,body[data-tree-early=deep] footer{visibility:hi
 @media(max-width:760px){.totop-f{display:none}}
 @media(max-width:560px){.sec-hd{grid-template-columns:1fr}.sec-tg{justify-self:start}}
 @media print{.sec.shut .sec-body{display:block}.sec-tg,.sec-end,.all-row,.totop-f{display:none}}
+
+/* 我的輔具清單 */
+.cart-add{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px}
+.cart-add .note{margin:0;font-weight:700;color:var(--ok)}
+.cart{margin-top:24px;padding:22px clamp(16px,3vw,26px);border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.cart-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.cart-h h3{margin:0 0 4px}#cartClr{white-space:nowrap;flex:none}.cart-h .note{margin:0;max-width:60ch}
+.cart-empty{margin:0;padding:18px;border:1.5px dashed var(--line);border-radius:14px;color:var(--mute);text-align:center}
+.cart-list{display:grid;gap:10px}
+.cr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(150px,auto) minmax(0,1.3fr) auto;gap:8px 14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.cr-n b{display:block;line-height:1.35}.cr-n span{font-size:14px;color:var(--mute)}
+.cr-r select{width:100%}
+.cr-m{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:15px}
+.cr-x{grid-column:1/-1;margin:0;font-size:14px;color:var(--brown);font-weight:700}
+.cs{margin-top:16px;display:grid;gap:12px}
+.cs-t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cs-t div{padding:12px 14px;border-radius:14px;background:var(--soft)}
+.cs-t span{display:block;font-size:14px;color:var(--mute)}
+.cs-t b{display:block;font-size:clamp(20px,3vw,26px);line-height:1.25;font-variant-numeric:tabular-nums}
+.cs-t .me{background:var(--ink);color:var(--bg)}.cs-t .me span{color:inherit;opacity:.8}
+.cs-h{margin:6px 0 0;font-size:18px}
+.cs-q{padding:12px 14px;border:1px solid var(--line);border-radius:14px}
+.cs-qh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.cs-q p{margin:0;font-size:15px}
+.cs .note{margin:0}
+.fx-lead{margin:-4px 0 12px;color:var(--mute)}
+.fx-where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.fx-where>*{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none}
+.fx-where span{font-size:15px;color:var(--mute)}.fx-where em{font-style:normal;font-weight:700;color:var(--brown);margin-top:auto;padding-top:6px}
+a.fx-where,.fx-where a:hover{border-color:var(--brown)}
+@media(max-width:720px){.cr{grid-template-columns:minmax(0,1fr) auto}.cr-r,.cr-m{grid-column:1/-1}.cr .q-del{grid-row:1;grid-column:2}.fx-where{grid-template-columns:1fr}}
+@media(max-width:480px){.cs-t{grid-template-columns:1fr 1fr}.cs-t .me{grid-column:1/-1}}
 @media(max-width:560px){.brand .bn{display:none}.ls-btns{grid-template-columns:1fr 1fr}}
 /* EN layout: more air, shorter lines */
 :root{--h1:clamp(36px,5.6vw,60px);--h2:clamp(25px,2.7vw,31px);--h3:19px}
@@ -1300,11 +1332,17 @@ h1,h2,h3{letter-spacing:-.01em;line-height:1.2}
       <p id="bigSub" style="margin:0"></p>
       <div class="paybars" id="payBars"></div>
       <p class="note dual-note" id="dualNote" hidden></p>
+      <div class="cart-add"><button type="button" class="btn" id="cartAdd">+ Add to my device list</button><span class="note" id="cartMsg" aria-live="polite"></span></div>
       <details class="cmp-d"><summary>Show calculation details</summary><div class="cmp" id="cmp"></div></details>
       <p class="note" style="margin-top:14px">Based on national rates; local top-ups not included. <strong>Actual amounts follow the approval notice</strong></p>
       <div class="fam-acts"><button type="button" class="btn shareOpen">Share with family</button><span class="note" style="margin:0">Choose a text summary or a flowchart image</span></div>
     </div>
   </div>
+  <div class="cart" id="cart">
+      <div class="cart-h"><div><h3>My device list</h3><p class="note">Pick a device and quote above, then tap “Add to my device list”. Choose LTC, disability or self-pay for each item; the totals and allowance check appear below</p></div><button type="button" class="link-btn" id="cartClr" hidden>Clear all</button></div>
+      <div id="cartList" class="cart-list"></div>
+      <div id="cartSum"></div>
+    </div>
   <details class="fold" id="quota"><summary><span class="ft">How much of my device allowance is left? </span><small>LTC devices share one 3-year allowance — see an example, then check yours</small></summary><div class="fold-body">
     <div class="q-intro">
       <p class="q-one">LTC assistive device subsidies <strong>are not paid item by item</strong>; instead <strong>you receive one allowance every 3 years</strong>. Devices, grab bars and bathroom work all draw from it until it runs out</p>
@@ -1702,6 +1740,7 @@ h1,h2,h3{letter-spacing:-.01em;line-height:1.2}
     <ol class="fx-steps">
       <li><b>Facing care difficulties </b>Ask your local Department of Social Welfare to connect you with resources</li>
       <li><b>Foreign spouses </b>May consider naturalization; with an ID card the usual rules apply</li>
+      <li><b>Short-term need </b>Borrow from an assistive technology center first — see “Short-term? Borrow first” below</li>
       <li><b>Buying or renting yourself </b>See the buying tips below</li>
     </ol>
     <div class="fx-act"><a class="btn dark" href="tel:1990"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h8M8 3v2M6 5c0 4 2 7 5 8M10 5c-.5 3-2.5 6-6 8M13 21l4-9 4 9M14.5 18h5"/></svg>Call 1990 (multilingual)</a></div>
@@ -1722,7 +1761,23 @@ h1,h2,h3{letter-spacing:-.01em;line-height:1.2}
     <div><span class="fx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="M9 8h6M12 5v6M9 15h6"/></svg></span><b>Doctor visits & certificates </b><span>ARC holders join NHI after 6 months; employees from day one </span><em>National Health Insurance</em></div>
   </div>
 
-  <h3 class="fx-h"><span>3 </span>Buying a device yourself: 2 tips</h3>
+  <h3 class="fx-h"><span>3 </span>Short-term? Borrow first</h3>
+  <p class="fx-lead">For example after an injury or surgery, or an older relative visiting Taiwan who temporarily needs a wheelchair, walker, cane or commode chair</p>
+  <div class="fx-where">
+    <a href="#county"><b>Nearby assistive technology center </b><span>Many lend or rent second-hand devices </span><em>Find a center →</em></a>
+    <div><b>Still in hospital </b><span>Ask the discharge planning team or social worker </span><em>Hospital social worker</em></div>
+    <div><b>Center has none </b><span>Rent at your own cost from a licensed medical device shop </span><em>Self-paid rental</em></div>
+  </div>
+  <ol class="fx-steps fx-borrow">
+    <li><b>Call first </b><span>Ask what is in stock, <strong>whether you can borrow without a Taiwan ID</strong> and what to bring. Rules vary: some centers lend only to registered residents, others also to people actually living there (e.g. Hsinchu County)</span></li>
+    <li><b>Bring documents </b>The user’s ARC or passport, as the center requires; a proxy also brings their own ID. Some devices need a doctor’s certificate</li>
+    <li><b>Prepare fees </b>Some centers are free; others charge a deposit and monthly rent. The deposit is refunded on return</li>
+    <li><b>Pick up at the center </b>Staff show you how to use it; large items like wheelchairs and care beds usually need your own transport</li>
+    <li><b>Return it </b>Loans usually last 2–6 months; call before the due date to renew or return</li>
+  </ol>
+  <p class="note">Based on published lending rules of assistive technology centers in Taipei, New Taipei, Taoyuan, Hsinchu County and City, Tainan, Kaohsiung and Pingtung. Each center’s notice is final</p>
+
+  <h3 class="fx-h"><span>4 </span>Buying a device yourself: 2 tips</h3>
   <div class="fx-buy">
     <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><p><b>Check the license number </b>Manual wheelchairs, medical canes, walkers and hearing aids are medical devices — look them up on the <a href="https://www.fda.gov.tw/" rel="noopener">TFDA website</a></p></div>
     <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h10L20 8H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><p><b>Buy online from licensed sellers </b>Only listed medical devices may be sold online, by licensed dealers with a physical store</p></div>
@@ -2003,6 +2058,7 @@ function calc(){
   const box=(t,cap,rate,g,pay,on)=>`<div class="card ${on?'best':''}"><strong>${t}</strong><dl><dt>Item cap</dt><dd>${fmt(cap)}</dd><dt>Government share</dt><dd>${rate}</dd><dt>Approx. subsidy</dt><dd>${fmt(g)}</dd><dt>Your share</dt><dd>${fmt(pay)}</dd></dl></div>`;
   $('#cmp').innerHTML=box('LTC',it.ltc,it.lf?'the full amount':Math.round(lr*100)+'%',lg,lpay,best==='l')+(dg==null?'<div class="card"><strong>Disability</strong><p class="note" style="margin:8px 0 0">Please check this amount with the district office or center</p></div>':box('Disability',it.dis,it.df?'the full amount':Math.round(DIS[inc]*100)+'%',dg,dpay,best==='d'));
   payBars(p,[['LTC',lg,lpay,best==='l'&&lOk&&dOk,lWhy],['Disability',dg,dpay,best==='d'&&lOk&&dOk,dWhy]]);
+  if(typeof cartRender==='function'&&CART)cartRender();
   $('#itemNote').textContent=`Can reapply after ${it.y} years · ${it.ev?'assessment required':'no assessment needed'}${typed?'':` · Example price ${fmt(it.p)} (no quote entered)`}`;
 }
 /* 試算長條 */
@@ -2010,6 +2066,60 @@ function payBars(p,rows){
   $('#payBars').innerHTML=rows.map(([t,g,pay,on,why])=>{if(why)return `<div class="pb off"><div class="pb-h"><b>${t}</b><span class="note">${why}</span></div></div>`;if(g==null)return `<div class="pb"><div class="pb-h"><b>${t}</b><span class="note">Please ask the district office or center about this item</span></div></div>`;
     const gw=p?Math.round(g/p*100):0;return `<div class="pb${on?' on':''}"><div class="pb-h"><b>${t}</b>${on?'<span class="pb-best">Better value</span>':''}</div><div class="pb-bar" role="img" aria-label="${t}: government pays ${fmt(g)}, you pay ${fmt(pay)}"><span class="pg" style="width: ${gw}%" data-l="Gov. ${fmt(g)}" data-s="${fmt(g)}">Gov. ${fmt(g)}</span><span class="ps" data-l="You ${fmt(pay)}" data-s="${fmt(pay)}">You ${fmt(pay)}</span></div><div class="pb-leg"><span><i class="dg"></i>Gov. pays ${fmt(g)}</span><span><i class="ds"></i>you pay ${fmt(pay)}</span></div></div>`}).join('');requestAnimationFrame(fitBars);setTimeout(fitBars,600);
 }
+
+/* ===== 我的輔具清單: 加總、額度、自費 ===== */
+var CART;const CK='cart_v1';
+const cartLoad=()=>{if(CART)return;try{CART=JSON.parse(load(CK)||'[]').filter(x=>items.some(i=>i.c===x.c))}catch(e){CART=[]}};
+const cartSave=()=>save(CK,JSON.stringify(CART));
+const RT={l:'LTC',d:'Disability',s:'Self-pay'},RTO={l:'Use LTC subsidy',d:'Use disability subsidy',s:'Self-pay, no subsidy'};
+function cartOk(it){const qg=document.querySelector('input[name=qg]:checked'),g2=qg&&qg.value==='60000';
+  let lWhy='',dWhy='';
+  if(QUIZ&&(QUIZ.l==='Does not appear eligible yet'||QUIZ.l==='May not apply'))lWhy='LTC not applicable per your check';
+  else if(g2&&!['EA01','EB01','EB02','EB03'].includes(it.c))lWhy='Smart-device group (60,000) doesn’t cover this';
+  if(QUIZ&&QUIZ.d==='Not applicable at present')dWhy='Needs a disability certificate';
+  if(it.dis==null&&!dWhy)dWhy='Ask the district office';
+  return {lOk:!lWhy,dOk:!dWhy,lWhy,dWhy}}
+function cartRender(){cartLoad();if(!$('#cartList'))return;
+  const inc=$('#inc2').value,qg=document.querySelector('input[name=qg]:checked'),tot=qg?+qg.value:40000;
+  const known=!!QUOTA,start=QUOTA?Math.max(0,QUOTA.before):tot;
+  let left=start,useL=0,overL=0,nD=0,sumP=0,sumG=0;const seen={};
+  const rows=CART.map((x,i)=>{const it=items.find(t=>t.c===x.c),ok=cartOk(it),p=x.p;
+    if(x.r==='l'&&!ok.lOk)x.r=ok.dOk?'d':'s';if(x.r==='d'&&!ok.dOk)x.r=ok.lOk?'l':'s';
+    let g=0,note='';
+    if(x.r==='l'){const lr=it.lf?1:LTC[inc],base=Math.min(p,it.ltc),inQ=Math.min(base,left);left-=inQ;useL+=inQ;g=Math.round(inQ*lr);
+      if(inQ<base){overL+=base-inQ;note=`LTC allowance short; ${fmt(base-inQ)} is self-paid`}else if(p>it.ltc)note=`Above the cap: ${fmt(p-it.ltc)} self-paid, not deducted from the allowance`}
+    else if(x.r==='d'){nD++;g=Math.min(p,Math.round(it.dis*(it.df?1:DIS[inc])))}
+    else note='No subsidy — you pay the full price';
+    const dup=seen[x.c];seen[x.c]=1;if(dup&&x.r!=='s')note=(note?note+' ':'')+' The same item is usually subsidized only once';
+    sumP+=p;sumG+=g;
+    const opt=k=>{const dis=k==='l'?!ok.lOk:k==='d'?!ok.dOk:false;return `<option value="${k}"${x.r===k?' selected':''}${dis?' disabled':''}>${RTO[k]}${dis?' (not applicable)':''}</option>`};
+    return `<div class="cr"><div class="cr-n"><b>${esc(it.n)}</b><span>Quote ${fmt(p)}</span></div><label class="cr-r"><span class="sr">${esc(it.n)} — which option</span><select data-i="${i}" aria-label="${esc(it.n)} — which option">${opt('l')+opt('d')+opt('s')}</select></label><div class="cr-m"><span>Gov. pays approx. <b>${fmt(g)}</b></span><span>You pay about <b>${fmt(p-g)}</b></span></div><button type="button" class="q-del" data-del="${i}" aria-label="Remove from list ${esc(it.n)}">×</button>${note?`<p class="cr-x">${note}</p>`:''}</div>`}).join('');
+  cartSave();
+  $('#cartClr').hidden=!CART.length;
+  $('#cartList').innerHTML=CART.length?rows:'<p class="cart-empty">Your list is empty. Pick a device and quote above, then tap “Add to my device list”</p>';
+  if(!CART.length){$('#cartSum').innerHTML='';return}
+  const self=sumP-sumG,gw=sumP?Math.round(sumG/sumP*100):0;
+  const lPill=overL?['over','LTC allowance short']:useL&&left<start*.2?['low','LTC allowance nearly used']:['ok',useL?'LTC allowance OK':'No LTC allowance used'];
+  $('#cartSum').innerHTML=`<div class="cs">
+    <div class="cs-t"><div><span>Total quotes </span><b>${fmt(sumP)}</b></div><div><span>Government pays about </span><b>${fmt(sumG)}</b></div><div class="me"><span>You pay about </span><b>${fmt(self)}</b></div></div>
+    <div class="pb-bar cs-bar" role="img" aria-label="Total: government pays ${fmt(sumG)}, you pay ${fmt(self)}"><span class="pg" style="width: ${gw}%" data-l="Gov. ${fmt(sumG)}" data-s="${fmt(sumG)}">Gov. ${fmt(sumG)}</span><span class="ps" data-l="You ${fmt(self)}" data-s="${fmt(self)}">You ${fmt(self)}</span></div>
+    <h4 class="cs-h">Do I have enough allowance?</h4>
+    <div class="cs-q"><div class="cs-qh"><b>3-year LTC allowance </b><span class="q-pill ${lPill[0]}">${lPill[1]}</span></div>
+      <p>${known?`You entered remaining: ${fmt(start)}`:`You haven’t entered used amounts in “How much is left” below, so we assume all ${fmt(tot)} is unused`}. This list uses <b>${fmt(useL)}</b>, leaving <b>${fmt(Math.max(0,left))}</b>${overL?`<br><strong>exceeds ${fmt(overL)}; you pay this part</strong>. Switch some items to disability or self-pay, or talk to your care manager`:''}</p></div>
+    <div class="cs-q"><div class="cs-qh"><b>Disability items </b><span class="q-pill ${nD>4?'over':'ok'}">${nD>4?'Over 4 items':nD?`Using ${nD} items`:'None used'}</span></div>
+      <p>Usually up to 4 items per 2 years, including medical devices ${nD>4?'<br><strong>Extra items may not be approved</strong>; ask your district office or assistive technology center first':''}</p></div>
+    <p class="note">“Self-pay” means no subsidy: you can buy right away, but <strong>you usually can’t apply afterwards</strong>. Estimates use national standards; the approval notice is final</p>
+  </div>`;
+  requestAnimationFrame(fitBars);
+}
+$('#cartAdd').addEventListener('click',()=>{cartLoad();if(!CALC)return;
+  const it=items[+$('#item').value],ok=cartOk(it);
+  CART.push({c:it.c,n:it.n,p:CALC.p,r:CALC.best||(ok.lOk?'l':ok.dOk?'d':'s')});cartRender();
+  $('#cartMsg').textContent=`Added: ${it.n} (${CART.length} items in list)`;clearTimeout(window.cartT);window.cartT=setTimeout(()=>$('#cartMsg').textContent='',4000)});
+$('#cartList').addEventListener('change',e=>{const s=e.target.closest('select[data-i]');if(s){CART[+s.dataset.i].r=s.value;cartRender()}});
+$('#cartList').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){CART.splice(+b.dataset.del,1);cartRender()}});
+$('#cartClr').addEventListener('click',()=>{CART=[];cartRender()});
+cartRender();
 /* 3 年額度 */
 const QK='quota_v2';
 function qRow(n='',v=''){const d=document.createElement('div');d.className='q-row';
@@ -2042,13 +2152,13 @@ function quota(){
   else if(over>0){pill.className='q-pill over';pill.textContent=why==='hz'?'Over accessibility cap':'Not enough this time'}
   else if(r<.2){pill.className='q-pill low';pill.textContent='Almost used up'}
   else{pill.className='q-pill ok';pill.textContent='Enough left'}
-  $('#qTxt').innerHTML=!u&&!n?'Enter what’s been used to see what’s left':`<span class="qleg"><i class="qu"></i>Used ${fmt(u)}</span><span class="qleg"><i class="qn"></i>This time ${fmt(inQ)}</span><span class="qleg"><i class="ql"></i>Left <strong>${fmt(n?left:before)}</strong></span>`;
+  $('#qTxt').innerHTML=!u&&!n?'Enter what’s been used to see what’s left':`<span class="qleg"><i class="qu"></i>Using ${fmt(u)}</span><span class="qleg"><i class="qn"></i>This time ${fmt(inQ)}</span><span class="qleg"><i class="ql"></i>Left <strong>${fmt(n?left:before)}</strong></span>`;
   if(!n){$('#qPay').innerHTML='';}else{
     const gov=Math.round(inQ*LTC[inc]),self=inQ-gov;
     $('#qPay').innerHTML=`This time, approx.: <strong>Gov. pays ${fmt(gov)}</strong>; you pay ${fmt(self+over)}`+(over?`<br><strong>Of this, ${fmt(over)} exceeds ${why==='hz'?'the NT$20,000 home accessibility cap':' the 3-year total'} and must be fully self-paid</strong>. Talk to your case manager first`:'');
   }
   qSave();
-  if($('#item').options.length)calc();
+  if($('#item').options.length)calc();else if(CART)cartRender();
 }
 {let sv=null;try{sv=JSON.parse(load(QK)||'null')}catch(e){}
   if(sv){const r=document.querySelector(`input[name=qg][value="${sv.g}"]`);if(r)r.checked=true;(sv.rows&&sv.rows.length?sv.rows:[['','']]).forEach(([a,b])=>qRow(a,b));$('#qNow').value=sv.now||'';if(LTC[sv.inc])$('#qInc').value=sv.inc;$('#qHz').checked=!!sv.hz;$('#qHzUsed').value=sv.hzu||''}
@@ -2544,6 +2654,7 @@ function packText(){
   if(CALC){L.push('','■ Calculation ('+CALC.n+', '+(CALC.typed?'Quote ':'example price ')+fmt(CALC.p)+')',CALC.lOk?'LTC: government pays about '+fmt(CALC.lg)+', you pay about '+fmt(CALC.lpay):'LTC: '+CALC.lWhy);
     if(CALC.dOk||CALC.dg==null&&!CALC.dWhy){L.push(CALC.dg==null?'Disability: check this item with the district office or center':'Disability: government pays about '+fmt(CALC.dg)+', you pay about '+fmt(CALC.dpay));L.push('Within its use period, one item cannot be funded by both LTC and disability')}}
   if(QUOTA)L.push('','■ LTC 3-year device allowance','Remaining '+fmt(QUOTA.left)+' (total '+fmt(QUOTA.tot)+')');
+  if(typeof CART!=='undefined'&&CART&&CART.length){L.push('','■ My device list');CART.forEach(x=>L.push(' · '+(items.find(t=>t.c===x.c)||x).n+' '+fmt(x.p)+' ('+RT[x.r]+')'));const t=$('#cartSum .cs-t');if(t)L.push(t.innerText.replace(/\n+/g,' ').replace(/(元)\s/g,'$1 '))}
   L.push('','■ '+dc.t+' — what to prepare');dc.g[0][1].forEach(x=>L.push(' · '+x.replace(/<[^>]+>/g,'')));
   L.push('','■ Who to contact');
   L.push('LTC applications: call 1966 (first 5 minutes free)');
