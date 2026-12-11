@@ -10,7 +10,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
 for(const pg of pages){for(const w of W){
  const ctx=await b.newContext({viewport:{width:w,height:w<768?800:1000},hasTouch:w<768,isMobile:w<768,reducedMotion:'reduce'});const p=await ctx.newPage();const errs=[];
  p.on('pageerror',e=>errs.push('pageerror '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push('console '+m.text())});
- await p.goto('http://localhost:8765/'+pg,{waitUntil:'load'});await p.waitForTimeout(800);
+ await p.goto('http://localhost:8765/'+pg,{waitUntil:'load'});await p.waitForTimeout(800);await p.evaluate(()=>{const b=document.getElementById('allTg');if(b&&b.dataset.on!=='1')b.click();document.querySelectorAll('#main details').forEach(d=>d.open=true)});await p.waitForTimeout(300);
  const r=await p.evaluate(()=>{const de=document.documentElement;const vw=de.clientWidth;const over=[];
   document.querySelectorAll('body *').forEach(e=>{const s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden')return;const b=e.getBoundingClientRect();if(b.width&&b.right>vw+1&&!e.closest('[style*="overflow"],.scrollx'))over.push((e.id?'#'+e.id:'')+e.tagName+'.'+[...e.classList].join('.')+' r='+Math.round(b.right))});
   const small=[];document.querySelectorAll('a,button,input,select,summary,[role=button],[tabindex="0"]').forEach(e=>{const s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden')return;const b=e.getBoundingClientRect();if(!b.width)return;if(e.tagName==='A'&&s.display==='inline')return;if(b.width<44||b.height<44)small.push(e.tagName+'.'+[...e.classList].join('.')+' '+Math.round(b.width)+'x'+Math.round(b.height)+' "'+(e.textContent||e.value||e.getAttribute('aria-label')||'').trim().slice(0,20)+'"')});

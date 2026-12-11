@@ -7,7 +7,7 @@ const T={};const ok=(k,c,info='')=>{T[k]=(c?'PASS':'FAIL')+(info?' '+info:'')};
 for(const pg of ['index.html','en/index.html']){
  const L=pg.startsWith('en')?'en ':'zh ';
  const ctx=await b.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce'});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await p.goto('http://localhost:8767/'+pg);await p.waitForTimeout(500);
+ await p.goto('http://localhost:8767/'+pg);await p.waitForTimeout(500);if(await p.locator('#allTg').count())await p.click('#allTg');
  // tree quiz
  let steps=0;for(;steps<10;steps++){const btn=p.locator('#treePane button').first();if(!(await btn.count()))break;const t=await p.locator('#treePane').innerText();if(/1966|窗口|office|Results|結果/.test(t)&&steps>2)break;await btn.click();await p.waitForTimeout(80)}
  ok(L+'quiz tree advances',steps>=2,'steps='+steps+' text='+JSON.stringify((await p.locator('#treePane').innerText()).slice(0,60)));
