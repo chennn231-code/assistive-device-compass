@@ -1037,6 +1037,15 @@ body[data-tree-early=deep] #main,body[data-tree-early=deep] footer{visibility:hi
 .alert .say .say-go{background:#fff!important;color:var(--red)!important;border-color:#fff!important}
 .alert .say .say-lang{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
 .alert .say .say-lang option{color:#000}
+.dual-note{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft,rgba(120,100,80,.08));line-height:1.6}
+.both-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin-bottom:14px}
+.both-col{border:1px solid var(--line,rgba(0,0,0,.12));border-radius:14px;padding:14px 14px 12px;background:var(--card,transparent)}
+.both-col b{display:block;font-size:1.05em;margin-bottom:6px}
+.both-col p{margin:2px 0;font-size:.95em;opacity:.85}
+.both-col strong{display:inline-block;font-size:1.2em;margin:6px 0 8px}
+@media (min-width:700px){#both .mini-notes{grid-template-columns:repeat(2,1fr)}}
+.both-plus{align-self:center;font-size:1.6em;opacity:.6}
+@media (max-width:560px){.both-grid{grid-template-columns:1fr}.both-plus{justify-self:center;line-height:1}}
 </style>
 <script>try{var t=localStorage.getItem('th');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
@@ -1228,6 +1237,7 @@ body[data-tree-early=deep] #main,body[data-tree-early=deep] footer{visibility:hi
       <div class="big" id="bigNum">—</div>
       <p id="bigSub" style="margin:0"></p>
       <div class="paybars" id="payBars"></div>
+      <p class="note dual-note" id="dualNote" hidden></p>
       <details class="cmp-d"><summary>看計算細節</summary><div class="cmp" id="cmp"></div></details>
       <p class="note" style="margin-top:14px">依全國基準估算，不含縣市加碼　<strong>實際金額以核定通知為準</strong></p>
       <div class="fam-acts"><button type="button" class="btn shareOpen">分享給家人</button><span class="note" style="margin:0">可以選文字摘要或流程圖圖片</span></div>
@@ -1279,12 +1289,27 @@ body[data-tree-early=deep] #main,body[data-tree-early=deep] footer{visibility:hi
     <div class="hf-act" style="margin-top:12px"><button type="button" class="q-add" id="qReset">清除重填</button><a href="#calc">想知道這次大約補多少？先試算 →</a></div>
 
     <div class="dict faq" style="margin-top:16px">
-      <details><summary><span>用完了怎麼辦？</span></summary><p>這 3 年裡再買就要全部自己付，等 3 年期滿才會重新給　有身障證明的人，可以另外問身障輔具補助（同一樣東西不能兩邊都補）</p></details>
+      <details><summary><span>用完了怎麼辦？</span></summary><p>這 3 年裡再買就要全部自己付，等 3 年期滿才會重新給　有身障證明的人，可以另外申請身障輔具補助，它不扣長照的 3 年總數（同一樣東西不能兩邊都補）</p></details>
       <details><summary><span>3 年是從哪一天開始算？</span></summary><p>依照顧計畫核定的日期，每個人不一樣，請問個管員或照管專員</p></details>
       <details><summary><span>東西比較貴，超過政府定的價格怎麼辦？</span></summary><p>每樣輔具都有政府定的價格上限，超過的部分要全部自己付，但這部分不會扣到 3 年的總數</p></details>
       <details><summary><span>中途想改選智慧輔具可以嗎？</span></summary><p>3 年內選定後不能換　115 年 6 月 30 日前已經用過 4 萬元那一種的人，要滿 3 年才能改選智慧輔具</p></details>
     </div>
     <p class="note" style="margin-top:12px">只是估算，填的內容只存在你這台裝置　實際金額<strong>以照顧計畫和核定通知為準</strong></p>
+  </div></details>
+  <details class="fold" id="both"><summary><span class="ft">同時有長照和身障證明？</span><small>兩邊的錢分開算，看懂怎麼用比較省</small></summary><div class="fold-body">
+    <div class="both-grid">
+      <div class="both-col"><b>長照輔具</b><p>每 3 年一筆總數</p><strong>4 萬或 6 萬元</strong><p>買輔具、做居家無障礙都從這筆扣</p><p>一般戶自己付 30%</p></div>
+      <div class="both-plus" aria-hidden="true">＋</div>
+      <div class="both-col"><b>身障輔具</b><p>每一項各自有補助上限</p><strong>每 2 年以 4 項為原則</strong><p>和醫療輔具合併計算</p><p>一般戶自己付 50%</p></div>
+    </div>
+    <div class="mini-notes">
+      <div><b>兩邊可以一起用</b>領有身心障礙證明的長照需要者，可以依規定申請輔具，用在不同的輔具上</div>
+      <div><b>走身障不扣長照總數</b>用身障補助買的，不會用掉長照 3 年的總數，長照的錢可以留給其他需要</div>
+      <div><b>同一項不能兩邊補</b>同一樣輔具還沒用滿最低使用年限，不能再用另一邊申請</div>
+      <div><b>領身障生活補助的人</b>用長照輔具時自己付 10%；低收入戶、中低收入戶不用付</div>
+    </div>
+    <p class="note" style="margin-top:12px">兩邊怎麼分配最划算，可以請照管專員和輔具中心一起看　上面的試算會同時算出兩邊，也會參考你填的長照剩餘總數　<strong>實際以核定通知為準</strong></p>
+    <p class="note">資料來源：衛福部社家署輔具資源入口網「長期照顧輔具及居家無障礙環境改善服務補助」說明、《身心障礙者輔具費用補助辦法》</p>
   </div></details>
 </div></section>
 
@@ -1390,7 +1415,7 @@ body[data-tree-early=deep] #main,body[data-tree-early=deep] footer{visibility:hi
   <div class="more"><button class="btn" id="more" type="button" hidden>再顯示更多</button></div>
   <details class="fold" id="all-tips"><summary><span class="ft">申請前要知道的 3 件事</span><small>不能重複補助、醫療輔具找誰、去哪裡買</small></summary><div class="fold-body">
   <div class="mini-notes">
-    <div><b>同一樣只能擇一</b>長照和身障不能重複補助同一項，用滿年限才能再申請</div>
+    <div><b>同一樣只能擇一</b>同一樣輔具還沒用滿最低使用年限，長照和身障不能重複補助；不同的輔具可以分開申請</div>
     <div><b>醫療輔具找衛生局</b>和身障輔具合併計算，每人每 2 年以 4 項為原則</div>
     <div><b>向合法店家購買</b>許多輔具屬醫療器材，請向合法醫療器材商買或租，不向個人買二手</div>
   </div>
@@ -1566,7 +1591,7 @@ body[data-tree-early=deep] #main,body[data-tree-early=deep] footer{visibility:hi
     <details><summary><span>住在社會住宅或特殊房屋呢？</span></summary><p>社會住宅、古蹟等房屋要先取得管理機關同意才能施工　例如臺中市規定沒有先取得同意就施工，這筆費用不給付</p></details>
     <details><summary><span>公寓的樓梯、走廊可以改嗎？</span></summary><p>樓梯間、走廊等公共區域屬於全體住戶，施工前要先取得管委會或其他住戶同意，也要符合建築相關規定　補助以家人實際居住的空間為主，請先和評估人員確認</p></details>
     <details><summary><span>住樓上沒有電梯怎麼辦？</span></summary><p>長照可以<strong>租用爬梯機</strong>（有單趟和按月兩種）；有身障證明可評估爬梯機、軌道式樓梯升降機或垂直升降平台　這些都需要專業評估，也要確認樓梯寬度和照顧者能不能操作</p></details>
-    <details><summary><span>長照和身障可以一起用嗎？</span></summary><p>可以分別申請不同項目，但<strong>同一項不能重複補助</strong>　兩種身分都有的人，可以請輔具中心一起評估、幫你安排怎麼用比較划算</p></details>
+    <details><summary><span>長照和身障可以一起用嗎？</span></summary><p>可以　不同的輔具可以分開申請，但<strong>同一項在使用年限內不能重複補助</strong>　走身障補助的不會扣長照 3 年總數，可以請照管專員和輔具中心一起評估、安排怎麼用比較划算</p></details>
     <details><summary><span>改完之後不合用怎麼辦？</span></summary><p>施工前請評估人員和施工單位一起確認位置和高度，完工後當場試用　有問題先聯絡施工單位，補助相關問題問照管專員或輔具中心</p></details>
   </div>
   </div></details>
@@ -1855,7 +1880,7 @@ function quiz(){
   if(has('dis'))dis={k:'yes',t:'看起來符合申請條件',b:[`政府補助${inc==='low'?'全額':inc==='mid'?' 75%':'一半'}，部分品項不分身分全額補助`,'每人每 2 年以補助 4 項為原則','線上申請或到戶籍地區公所辦理']};
   else dis={k:'no',t:'目前不適用',b:['需要身心障礙證明　證明還在辦理中，可以先走長照']};
   const card=(h,o)=>`<div class="path ${o.k}"><span class="tag">${o.t}</span><h3>${h}</h3><ul>${o.b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
-  const tip=(ltc.k!=='no'&&dis.k==='yes')?'<p class="note">兩邊都可能適用時，同一樣輔具只能擇一申請，可用下方試算比較</p>':'';
+  const tip=(ltc.k!=='no'&&dis.k==='yes')?'<p class="note">長照和身障兩邊都可能適用：不同的輔具可以分開申請，同一樣只能選一邊　詳細看「能補多少錢」裡的「同時有長照和身障證明」</p>':'';
   QUIZ={l:ltc.t,d:dis.t};
   $('#out').innerHTML=card('長照輔具補助',ltc)+card('身障輔具補助',dis)+tip;pulse($('#out'));
   $('#inc2').value=inc;calc();
@@ -1893,16 +1918,22 @@ $('#item').innerHTML=items.map((x,i)=>`<option value="${i}">${x.n}</option>`).jo
 function calc(){
   const it=items[+$('#item').value],inc=$('#inc2').value;
   let p=+$('#price').value;const typed=p>0;if(!typed)p=it.p;
-  const lr=it.lf?1:LTC[inc],lg=Math.round(Math.min(p,it.ltc)*lr),lpay=p-lg;
+  const lr=it.lf?1:LTC[inc];let lBase=Math.min(p,it.ltc);
   const dg=it.dis==null?null:Math.min(p,Math.round(it.dis*(it.df?1:DIS[inc]))),dpay=dg==null?null:p-dg;
   const qg=document.querySelector('input[name=qg]:checked'),g2=qg&&qg.value==='60000',BASIC=['EA01','EB01','EB02','EB03'];
   let lWhy='',dWhy='';
   if(QUIZ&&(QUIZ.l==='目前看起來不符合'||QUIZ.l==='可能不適用'))lWhy=`快篩結果：長照${QUIZ.l}`;
   else if(g2&&!BASIC.includes(it.c))lWhy='你在「還能用多少錢」選了智慧輔具（6 萬），這項傳統輔具長照不補助';
+  else if(QUOTA&&QUOTA.before<=0)lWhy='你填的長照 3 年總數已經用完';
+  let qCut=false;if(!lWhy&&QUOTA&&QUOTA.before<lBase){lBase=QUOTA.before;qCut=true}
+  const lg=Math.round(lBase*lr),lpay=p-lg;
   if(QUIZ&&QUIZ.d==='目前不適用')dWhy='快篩結果：身障輔具要有身心障礙證明';
   const lOk=!lWhy,dOk=!dWhy&&dg!=null;
   const best=lOk&&dOk?(lg>=dg?'l':'d'):lOk?'l':dOk?'d':'';
   CALC={n:it.n,c:it.c,p,typed,best,lg,lpay,dg,dpay,lOk,dOk,lWhy,dWhy};
+  const dn=[];if(qCut)dn.push(`你填的長照 3 年總數只剩 ${fmt(QUOTA.before)}，長照這邊已經用剩下的錢計算`);
+  if(lOk&&dOk)dn.push('兩邊都能用：走身障補助，不會扣到長照 3 年總數');
+  $('#dualNote').textContent=dn.join('　');$('#dualNote').hidden=!dn.length;
   $('#priceLive').textContent=typed&&best?`走${best==='l'?'長照':'身障'}：政府約出 ${fmt(best==='l'?lg:dg)}，自己約付 ${fmt(best==='l'?lpay:dpay)}`:'';if(typeof updBar==='function')updBar();
   $('#bigNum').textContent=best?fmt(best==='l'?lg:dg):'—';pulse($('#bigNum'));
   $('#bigSub').innerHTML=best?`報價 ${fmt(p)}，走${best==='l'?'長照':'身障'}自己大約出 <strong style="white-space:nowrap">${fmt(best==='l'?lpay:dpay)}</strong>`:'依你前面的選擇，兩邊目前都不適用　可以先撥 <a href="tel:1966">1966</a> 或問輔具中心';
@@ -1938,7 +1969,7 @@ function quota(){
   let cap=before,why='';
   if(g2&&$('#qHz').checked&&hzLeft<cap){cap=hzLeft;why='hz'}
   const inQ=Math.min(n,cap),over=n-inQ,left=before-inQ;
-  QUOTA=u||n?{left:n?left:before,tot}:null;
+  QUOTA=u||n?{left:n?left:before,tot,before}:null;
   const uw=Math.min(100,u/tot*100),nw=Math.min(100-uw,inQ/tot*100),ow=n?Math.min(100-uw-nw,over/tot*100):0;
   $('#qBar').innerHTML=`<span class="qu" style="width:${uw}%"></span><span class="qn" style="width:${nw}%"></span><span class="qo" style="width:${ow}%"></span><span class="ql"></span>`;
   $('#qTot').textContent='3 年總數 '+fmt(tot);
@@ -1954,6 +1985,7 @@ function quota(){
     $('#qPay').innerHTML=`這次大約<strong>政府出 ${fmt(gov)}</strong>、自己付 ${fmt(self+over)}`+(over?`<br><strong>其中 ${fmt(over)} 超過${why==='hz'?'居家無障礙 2 萬元上限':' 3 年總數'}，要全部自己付</strong>　請先和個管員或照管專員討論`:'');
   }
   qSave();
+  if($('#item').options.length)calc();
 }
 {let sv=null;try{sv=JSON.parse(load(QK)||'null')}catch(e){}
   if(sv){const r=document.querySelector(`input[name=qg][value="${sv.g}"]`);if(r)r.checked=true;(sv.rows&&sv.rows.length?sv.rows:[['','']]).forEach(([a,b])=>qRow(a,b));$('#qNow').value=sv.now||'';if(LTC[sv.inc])$('#qInc').value=sv.inc;$('#qHz').checked=!!sv.hz;$('#qHzUsed').value=sv.hzu||''}
@@ -2238,7 +2270,7 @@ const TREE={
 };
 const ENDS={
  L:{t:'走「長照」這條路',w:'長期照顧管理中心',p:'1966',d:'撥 1966 申請，照管專員會到家裡評估，2 級以上就能使用長照輔具',r:'L'},
- LD:{t:'長照和身障都可以申請',w:'先撥長照專線',p:'1966',d:'照管專員會到家評估；長照沒有的品項，可以再向戶籍地區公所或輔具中心申請身障補助，同一項不能重複',r:'L'},
+ LD:{t:'長照和身障都可以申請',w:'先撥長照專線',p:'1966',d:'先撥 1966 請照管專員到家評估；身障補助另外向戶籍地區公所或輔具中心申請　兩邊可以一起用在不同的輔具，走身障的不會扣長照 3 年總數',r:'L'},
  D:{t:'走「身障輔具」這條路',w:'戶籍地區公所或縣市輔具中心',d:'需要評估的品項先預約輔具中心評估，也可以用社家署「輔具線上申辦」',r:'D',lk:['#county','查我的輔具中心']},
  M:{t:'走「醫療輔具」這條路',w:'戶籍所在縣市的衛生局',d:'先請醫師開診斷證明，部分品項還要醫療輔具評估報告',r:'M'},
  N1:{t:'可能還不符合長照資格',w:'還是可以先問問看',p:'1966',d:'狀況改變時隨時可以申請評估　短期需要可以先向輔具中心借用二手輔具',lk:['#county','查我的輔具中心']},
@@ -2421,7 +2453,7 @@ function packText(){
   if(c)L.push('住在：'+c+d);
   if(QUIZ)L.push('','■ 能不能申請（初步）','長照輔具：'+QUIZ.l,'身障輔具：'+QUIZ.d);
   if(CALC){L.push('','■ 試算（'+CALC.n+'，'+(CALC.typed?'報價 ':'示範價 ')+fmt(CALC.p)+'）',CALC.lOk?'長照：政府約出 '+fmt(CALC.lg)+'，自己約付 '+fmt(CALC.lpay):'長照：'+CALC.lWhy);
-    if(CALC.dOk||CALC.dg==null&&!CALC.dWhy){L.push(CALC.dg==null?'身障：這一項請洽區公所或輔具中心':'身障：政府約出 '+fmt(CALC.dg)+'，自己約付 '+fmt(CALC.dpay));L.push('同一樣輔具只能選一邊申請')}}
+    if(CALC.dOk||CALC.dg==null&&!CALC.dWhy){L.push(CALC.dg==null?'身障：這一項請洽區公所或輔具中心':'身障：政府約出 '+fmt(CALC.dg)+'，自己約付 '+fmt(CALC.dpay));L.push('同一樣輔具在使用年限內，長照和身障不能重複補助')}}
   if(QUOTA)L.push('','■ 長照 3 年輔具補助','還能用 '+fmt(QUOTA.left)+'（總數 '+fmt(QUOTA.tot)+'）');
   L.push('','■ '+dc.t+'要準備');dc.g[0][1].forEach(x=>L.push('・'+x.replace(/<[^>]+>/g,'')));
   L.push('','■ 可以找誰');
@@ -2581,7 +2613,7 @@ const KB=[
  ['給付項目變多了多少？','長照 3.0 計畫書統計，長照 2.0 的給付項目共 68 項，是長照 1.0 時期 34 項的 2 倍'],
  ['為什麼智慧輔具只能租？','衛福部說明，身體狀況會隨復健改變，用租的可以依需求更換、減輕一次買斷的負擔，也能循環利用'],
  ['6 月 3 日「臺灣長照日」是怎麼來的？','6 月 3 日是《長期照顧服務法》公布的日子，衛福部 115 年 11 月宣布每年這一天為臺灣長照日'],
- ['長照和身障補助，可以兩邊一起用嗎？','同一樣輔具只能選一邊申請，兩邊都符合時可以比較哪邊划算　可以用本站的「能補多少錢」試算']
+ ['長照和身障補助，可以兩邊一起用嗎？','可以，用在不同的輔具　同一樣輔具在最低使用年限內只能選一邊　走身障補助的不會扣長照 3 年總數，長照的錢可以留給其他需要；可以用本站的「能補多少錢」比較']
 ];
 $('#kb').innerHTML=KB.map(([q,a])=>`<details><summary><span>${q}</span></summary><p>${a}</p></details>`).join('');
 
