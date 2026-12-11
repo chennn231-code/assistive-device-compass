@@ -30,7 +30,7 @@
    PICTURE: 封面照片配完整可讀的標題；其他照片只在服務入口出現
    COLOUR and TYPE: 米白底、深可可棕、淺灰藍按鈕；思源宋體標題（三種尺寸）、思源黑體 17px 內文
    LAYOUT: 左對齊章節標題＋一行導言；長內容收進可展開區塊；手機單欄、底部固定撥號列 */
-:root{color-scheme:light dark;--z:1;
+:root{color-scheme:light dark;--z:.92;
 --bg:light-dark(#faf8f3,#15130f);--card:light-dark(#ffffff,#1f1c17);--ink:light-dark(#221d18,#f2ede5);
 --mute:light-dark(#5b534a,#c4bbaf);--line:light-dark(#e2dace,#3b342b);--brown:light-dark(#6b4a33,#e0c2a3);
 --soft:light-dark(#f3eee5,#24201a);--pill:light-dark(#e1ebf3,#26323c);--red:light-dark(#9e231b,#8a2a22);--ok:light-dark(#2f5d3b,#9fd0ad);
@@ -1046,8 +1046,24 @@ body[data-tree-early=deep] #main,body[data-tree-early=deep] footer{visibility:hi
 @media (min-width:700px){#both .mini-notes{grid-template-columns:repeat(2,1fr)}}
 .both-plus{align-self:center;font-size:1.6em;opacity:.6}
 @media (max-width:560px){.both-grid{grid-template-columns:1fr}.both-plus{justify-self:center;line-height:1}}
+
+/* 字的大小拉條 */
+.tabs label{max-width:100%;white-space:normal;line-height:1.3;padding-top:8px;padding-bottom:8px}
+.dict summary>span{flex-wrap:wrap;overflow-wrap:anywhere}.dict summary small{white-space:normal}
+.fz{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin:4px 0 6px}
+.fz-b{min-width:56px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:700 15px/1 "Noto Sans TC",sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:2px}
+.fz-b:disabled{opacity:.35;cursor:default}
+#fzR{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:0}
+#fzR::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--brown) var(--fp,17.6%),var(--line) var(--fp,17.6%))}
+#fzR::-moz-range-track{height:8px;border-radius:8px;background:var(--line)}
+#fzR::-moz-range-progress{height:8px;border-radius:8px;background:var(--brown)}
+#fzR::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--card);border:3px solid var(--brown);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+#fzR::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--card);border:3px solid var(--brown)}
+.fz-m{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px;font-size:15px;color:var(--mute);min-height:36px}
+#fzOut{font-weight:700;color:var(--ink)}
+#fzRe{border:0;background:none;color:var(--brown);font:700 15px "Noto Sans TC",sans-serif;text-decoration:underline;cursor:pointer;padding:8px 4px}
 </style>
-<script>try{var t=localStorage.getItem('th');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var f=+localStorage.getItem('fz2');if(f>=85&&f<=170)document.documentElement.style.setProperty('--z',(.92*f/100).toFixed(3));var t=localStorage.getItem('th');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#check">跳到資格快篩</a>
@@ -1065,9 +1081,12 @@ body[data-tree-early=deep] #main,body[data-tree-early=deep] footer{visibility:hi
 </div>
 <div class="card pop" id="setPop" hidden>
   <h3>字的大小</h3>
-  <div class="row" role="group" aria-label="字的大小">
-    <button data-z="1" aria-pressed="true">標準</button><button data-z="1.15" aria-pressed="false" style="font-size:18px">大</button><button data-z="1.3" aria-pressed="false" style="font-size:20px">特大</button>
+  <div class="fz">
+    <button type="button" class="fz-b" id="fzDn" aria-label="字變小"><span style="font-size:14px">A</span>－</button>
+    <input type="range" id="fzR" min="85" max="170" step="5" value="100" aria-label="字的大小，往右拉字變大" aria-valuetext="100%，適中">
+    <button type="button" class="fz-b" id="fzUp" aria-label="字變大"><span style="font-size:20px">A</span>＋</button>
   </div>
+  <div class="fz-m"><span id="fzOut" aria-live="polite">100%　適中</span><button type="button" id="fzRe" hidden>回到適中</button></div>
   <h3>語音速度</h3>
   <div class="row" role="group" aria-label="語音速度" id="spRow">
     <button data-sp="0.75" aria-pressed="false">慢</button><button data-sp="1" aria-pressed="true">正常</button><button data-sp="1.25" aria-pressed="false">快</button><button data-sp="1.5" aria-pressed="false">更快</button>
@@ -1305,11 +1324,11 @@ body[data-tree-early=deep] #main,body[data-tree-early=deep] footer{visibility:hi
     <div class="mini-notes">
       <div><b>兩邊可以一起用</b>領有身心障礙證明的長照需要者，可以依規定申請輔具，用在不同的輔具上</div>
       <div><b>走身障不扣長照總數</b>用身障補助買的，不會用掉長照 3 年的總數，長照的錢可以留給其他需要</div>
-      <div><b>同一項不能兩邊補</b>同一樣輔具還沒用滿最低使用年限，不能再用另一邊申請</div>
+      <div><b>同一項不能兩邊補</b>同一樣輔具還沒用滿最低使用年限，不能再用另一邊申請；少數品項例外，例如單支拐杖，兩邊可以同時申請</div>
       <div><b>領身障生活補助的人</b>用長照輔具時自己付 10%；低收入戶、中低收入戶不用付</div>
     </div>
     <p class="note" style="margin-top:12px">兩邊怎麼分配最划算，可以請照管專員和輔具中心一起看　上面的試算會同時算出兩邊，也會參考你填的長照剩餘總數　<strong>實際以核定通知為準</strong></p>
-    <p class="note">資料來源：衛福部社家署輔具資源入口網「長期照顧輔具及居家無障礙環境改善服務補助」說明、《身心障礙者輔具費用補助辦法》</p>
+    <p class="note">資料來源：衛福部社家署輔具資源入口網「長期照顧輔具及居家無障礙環境改善服務補助」說明、《身心障礙者輔具費用補助辦法》、臺中市政府衛生局「長照輔具現制與身障輔具新制對照表」</p>
   </div></details>
 </div></section>
 
@@ -1834,13 +1853,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 $$('#tocPop a').forEach(a=>a.addEventListener('click',closeAll));
 
 /* 閱讀設定 */
-const setZ=z=>{R.style.setProperty('--z',z);$$('#setPop [data-z]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===z));save('fz',z)};
+const FZW=v=>v<95?'小':v<105?'適中':v<125?'大':v<145?'特大':'超大';
+const setZ=v=>{v=Math.max(85,Math.min(170,Math.round(v/5)*5));R.style.setProperty('--z',(.92*v/100).toFixed(3));const r=$('#fzR'),t=v+'%　'+FZW(v);r.value=v;r.setAttribute('aria-valuetext',t);r.style.setProperty('--fp',((v-85)/85*100)+'%');$('#fzOut').textContent=t;$('#fzRe').hidden=v===100;$('#fzDn').disabled=v<=85;$('#fzUp').disabled=v>=170;save('fz2',v)};
 const setC=on=>{on?R.setAttribute('data-contrast','on'):R.removeAttribute('data-contrast');$('#hc').setAttribute('aria-pressed',on);save('hc',on?'1':'0')};
-$$('#setPop [data-z]').forEach(b=>b.addEventListener('click',()=>setZ(b.dataset.z)));
+$('#fzR').addEventListener('input',e=>setZ(+e.target.value));$('#fzDn').addEventListener('click',()=>setZ(+$('#fzR').value-10));$('#fzUp').addEventListener('click',()=>setZ(+$('#fzR').value+10));$('#fzRe').addEventListener('click',()=>setZ(100));
 $('#hc').addEventListener('click',()=>setC(!R.hasAttribute('data-contrast')));
 const setTh=t=>{t==='light'||t==='dark'?R.setAttribute('data-theme',t):R.removeAttribute('data-theme');$$('#thRow [data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===(t||'auto'))));save('th',t||'auto')};
 $$('#thRow [data-th]').forEach(b=>b.addEventListener('click',()=>setTh(b.dataset.th)));
-{const z=load('fz');setZ(['1','1.15','1.3'].includes(z)?z:'1');setC(load('hc')==='1');setTh(load('th')||'auto');}
+{const z=+load('fz2');setZ(z>=85&&z<=170?z:100);setC(load('hc')==='1');setTh(load('th')||'auto');}
 
 /* 圖片延遲載入 */
 const IMGSET=!!(window.CSS&&CSS.supports&&CSS.supports('background-image','image-set(url(a.webp) type("image/webp"))'));

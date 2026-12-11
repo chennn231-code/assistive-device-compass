@@ -2021,5 +2021,18 @@
 "可以，用在不同的輔具　同一樣輔具在最低使用年限內只能選一邊　走身障補助的不會扣長照 3 年總數，長照的錢可以留給其他需要；可以用本站的「能補多少錢」比較": "Yes, for different items. Within its minimum use period, each item can be funded by one side only. Disability-funded items don’t use the 3-year LTC allowance; compare both with the calculator",
 "買輔具、做居家無障礙都從這筆扣": "Devices and home accessibility work both draw from it",
 "和醫療輔具合併計算": "Counted together with medical devices",
-"可以　不同的輔具可以分開申請，但": "Yes. Different items can be claimed separately, but "
+"可以　不同的輔具可以分開申請，但": "Yes. Different items can be claimed separately, but ",
+"同一樣輔具還沒用滿最低使用年限，不能再用另一邊申請；少數品項例外，例如單支拐杖，兩邊可以同時申請": "An item still within its minimum use period cannot be claimed again from the other scheme. A few items are exceptions — e.g. single canes can be claimed from both",
+"資料來源：衛福部社家署輔具資源入口網「長期照顧輔具及居家無障礙環境改善服務補助」說明、《身心障礙者輔具費用補助辦法》、臺中市政府衛生局「長照輔具現制與身障輔具新制對照表」": "Sources: SFAA Assistive Technology Resource Portal (LTC assistive device and home accessibility subsidy page); Regulations on Assistive Device Subsidies for Persons with Disabilities; Taichung City Health Bureau LTC–disability device cross-reference table",
+"字變小": "Smaller text",
+"字變大": "Larger text",
+"字的大小，往右拉字變大": "Text size — drag right for larger",
+"回到適中": "Reset to medium",
+"100%　適中": "100% · Medium",
+"100%，適中": "100%, medium",
+"小": "Small",
+"適中": "Medium",
+"超大": "Huge",
+"，適中": ", medium",
+"　適中": " · Medium"
 }
