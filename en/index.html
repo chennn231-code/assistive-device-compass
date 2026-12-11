@@ -1064,6 +1064,36 @@ body[data-tree-early=deep] #main,body[data-tree-early=deep] footer{visibility:hi
 .fz-m{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px;font-size:15px;color:var(--mute);min-height:36px}
 #fzOut{font-weight:700;color:var(--ink)}
 #fzRe{border:0;background:none;color:var(--brown);font:700 15px "Source Sans 3","Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans TC",sans-serif;text-decoration:underline;cursor:pointer;padding:8px 4px}
+
+/* 4 個步驟收合、全部收合、回到頂端 */
+.sec-hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:start}
+.sec-hd .sh{margin-bottom:0}
+.sec-body{margin-top:clamp(24px,3vw,36px)}
+.sec.shut .sec-body{display:none}
+.sec.shut{padding:clamp(28px,4vw,44px) 0}
+.sec.shut .sh{cursor:pointer}
+.sec.shut .sh h2{transition:color .2s}
+.sec.shut .sh:hover h2{color:var(--brown)}
+.sec-tg,.sec-close,.all-tg,.toc-all{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 16px/1 "Source Sans 3","Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans TC",sans-serif;cursor:pointer;white-space:nowrap;transition:background-color .2s,border-color .2s,transform .15s}
+.sec-tg svg,.sec-close svg,.all-tg svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.sec-tg[aria-expanded=true] svg{transform:rotate(180deg)}
+.sec.shut .sec-tg{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sec-tg:hover,.sec-close:hover,.all-tg:hover{border-color:var(--brown)}
+.sec-tg:active,.sec-close:active,.all-tg:active{transform:scale(.96)}
+.sec-end{display:flex;justify-content:center;margin-top:28px}
+.sec-close{background:transparent}
+.all-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px}
+.all-row .note{margin:0}
+.all-tg[data-on="1"] svg{transform:rotate(180deg)}
+.toc-tools{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.toc-tools .toc-all{min-height:44px;font-size:15px}
+.toc-tools .toc-top{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-weight:700}
+.totop-f{position:fixed;right:clamp(14px,2.5vw,32px);bottom:clamp(14px,2.5vw,32px);z-index:44;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:60px;height:60px;border-radius:50%;background:var(--ink);color:var(--bg);text-decoration:none;font:700 12px/1 "Source Sans 3","Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans TC",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.totop-f svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.totop-f.on{opacity:1;transform:none;pointer-events:auto}
+@media(max-width:760px){.totop-f{display:none}}
+@media(max-width:560px){.sec-hd{grid-template-columns:1fr}.sec-tg{justify-self:start}}
+@media print{.sec.shut .sec-body{display:block}.sec-tg,.sec-end,.all-row,.totop-f{display:none}}
 @media(max-width:560px){.brand .bn{display:none}.ls-btns{grid-template-columns:1fr 1fr}}
 /* EN layout: more air, shorter lines */
 :root{--h1:clamp(36px,5.6vw,60px);--h2:clamp(25px,2.7vw,31px);--h3:19px}
@@ -2289,10 +2319,36 @@ $('#hzForm').addEventListener('change',()=>{hz();zoneCount();const n=$$('#hzForm
 $('#hzAll').addEventListener('click',()=>{const r=document.querySelector('input[name=sys][value=""]');r.checked=true;cats();$('#cat').value='Home accessibility';$('#q').value='';find(true)});
 
 
+/* 4 個步驟可以收合 */
+const STEPS=['check','flow','calc','county'];
+const allSync=()=>{const b=$('#allTg');if(!b)return;const any=STEPS.some(id=>{const s=document.getElementById(id);return s&&!s.classList.contains('shut')});b.dataset.on=any?'1':'';b.querySelector('span').textContent=any?'Collapse all':'4 steps — open all';$$('.toc-all').forEach(x=>x.textContent=any?'Collapse all':'4 steps — open all')};
+const secSet=(s,open)=>{s.classList.toggle('shut',!open);const b=s.querySelector('.sec-tg');if(b){b.setAttribute('aria-expanded',open);b.querySelector('span').textContent=open?'Close':'Open'}if(open)requestAnimationFrame(()=>{if(typeof fitBars==='function')fitBars()});allSync()};
+STEPS.forEach(id=>{const s=document.getElementById(id);if(!s)return;const w=s.querySelector(':scope>.wrap'),sh=w&&w.querySelector(':scope>.sh');if(!sh)return;
+  const body=document.createElement('div');body.className='sec-body';body.id=id+'-body';while(sh.nextSibling)body.appendChild(sh.nextSibling);w.appendChild(body);
+  const hd=document.createElement('div');hd.className='sec-hd';w.insertBefore(hd,sh);hd.appendChild(sh);
+  hd.insertAdjacentHTML('beforeend',`<button type="button" class="sec-tg" aria-expanded="false" aria-controls="${id}-body"><span>Open</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`);
+  body.insertAdjacentHTML('beforeend',`<div class="sec-end"><button type="button" class="sec-close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span>Close this section</span></button></div>`);
+  hd.querySelector('.sec-tg').addEventListener('click',()=>secSet(s,s.classList.contains('shut')));
+  sh.addEventListener('click',e=>{if(s.classList.contains('shut')&&!e.target.closest('a,button,input,select'))secSet(s,true)});
+  body.querySelector('.sec-close').addEventListener('click',()=>{secSet(s,false);s.scrollIntoView({block:'start'})});
+  s.classList.add('shut')});
+$('#start .wrap').insertAdjacentHTML('beforeend','<div class="all-row"><button type="button" class="all-tg" id="allTg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg><span>4 steps — open all</span></button><span class="note">Tapping a step above also opens it</span></div>');
+const allToggle=()=>{const on=$('#allTg').dataset.on==='1';STEPS.forEach(id=>{const s=document.getElementById(id);if(s)secSet(s,!on)});if(on){$$('#main details.fold[open]').forEach(d=>d.open=false);$('#start').scrollIntoView({block:'start'})}};
+$('#allTg').addEventListener('click',allToggle);
+$('.toc-list').insertAdjacentHTML('afterbegin','<li class="toc-tools"><button type="button" class="toc-all">4 steps — open all</button><a href="#top" class="toc-top">Back to top</a></li>');
+$$('.toc-all').forEach(b=>b.addEventListener('click',()=>{allToggle();closeAll()}));
+$$('.toc-top').forEach(a=>a.addEventListener('click',closeAll));
+allSync();
+{const _siv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(...a){const s=this.closest&&this.closest('.sec.shut');if(s&&s!==this)secSet(s,true);return _siv.apply(this,a)}}
+/* 回到頂端（電腦、平板） */
+document.body.insertAdjacentHTML('beforeend','<a href="#top" class="totop-f" id="totopF" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Top</span></a>');
+{let tk=0;const upd=()=>{tk=0;$('#totopF').classList.toggle('on',scrollY>700)};addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(upd)}},{passive:true});upd()}
+
 /* 收納區塊: 連到收起來的區塊時自動展開 */
-const openTo=id=>{const t=document.getElementById(id);let d=t,o=false;while(d){if(d.tagName==='DETAILS'&&!d.open){d.open=true;o=true}d=d.parentElement}if(o&&t)requestAnimationFrame(()=>requestAnimationFrame(()=>t.scrollIntoView({block:'start'})))};
+const openTo=id=>{const t=document.getElementById(id);let d=t,o=false;while(d){if(d.tagName==='DETAILS'&&!d.open){d.open=true;o=true}if(d.classList&&d.classList.contains('shut')&&d.tagName==='SECTION'){secSet(d,true);o=true}d=d.parentElement}if(o&&t)requestAnimationFrame(()=>requestAnimationFrame(()=>t.scrollIntoView({block:'start'})))};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1)openTo(a.getAttribute('href').slice(1))});
 if(location.hash)openTo(location.hash.slice(1));
+addEventListener('hashchange',()=>{if(location.hash.length>1)openTo(location.hash.slice(1))});
 /* 選路圖: 一題一題問 */
 const TREE={
  care:{q:'Does your family member need help with daily living?',h:'e.g. bathing, dressing, toileting, getting out of bed',y:'cert1',n:'cert2'},
